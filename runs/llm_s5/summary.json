@@ -1,0 +1,8 @@
+{
+ "arm": "llm",
+ "seed": 5,
+ "evals": 1002,
+ "calls": 272,
+ "secs": 2500.9,
+ "model": "qwen3:14b"
+}

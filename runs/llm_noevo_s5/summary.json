@@ -1,0 +1,8 @@
+{
+ "arm": "llm_noevo",
+ "seed": 5,
+ "evals": 1002,
+ "calls": 615,
+ "secs": 4246.2,
+ "model": "qwen3:14b"
+}

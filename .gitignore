@@ -1,0 +1,20 @@
+# manuscripts stay out of the repo
+paper/
+*.tex
+*.bib
+*.bbl
+*.cls
+*.bst
+*.aux
+*.log
+*.pdf
+# data that is downloaded, not distributed
+data/panel.pkl
+data/panel_recent.pkl
+# local logs
+runs/log_*.txt
+runs_snr/**/log_*.txt
+slurm/logs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

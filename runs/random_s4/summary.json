@@ -1,0 +1,8 @@
+{
+ "arm": "random",
+ "seed": 4,
+ "evals": 1000,
+ "calls": 0,
+ "secs": 348.9,
+ "model": null
+}

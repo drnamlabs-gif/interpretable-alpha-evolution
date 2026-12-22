@@ -1,0 +1,10 @@
+{
+ "arm": "gp",
+ "seed": 1,
+ "evals": 1001,
+ "calls": 0,
+ "secs": 499.8,
+ "model": null,
+ "snr": 0.1,
+ "kappa": 0.0876976474141884
+}

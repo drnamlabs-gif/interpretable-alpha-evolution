@@ -1,0 +1,48 @@
+alpha101 reference signals: 77
+gp 1 done
+gp 2 done
+gp 3 done
+gp 4 done
+gp 5 done
+llm_mask 1 done
+llm_mask 2 done
+llm_mask 3 done
+llm_mask 4 done
+llm_mask 5 done
+llm_noevo 1 done
+llm_noevo 2 done
+llm_noevo 3 done
+llm_noevo 4 done
+llm_noevo 5 done
+llm 1 done
+llm 2 done
+llm 3 done
+llm 4 done
+llm 5 done
+llm_shuf 1 done
+llm_shuf 2 done
+llm_shuf 3 done
+llm_shuf 4 done
+llm_shuf 5 done
+random 1 done
+random 2 done
+random 3 done
+random 4 done
+random 5 done
+arm                 random        gp  llm_noevo        llm   llm_shuf   llm_mask
+best_train_final    0.0168    0.0254     0.0152     0.0153     0.0191     0.0172
+top10_train_ic      0.0108    0.0234     0.0121     0.0152     0.0189     0.0169
+top10_val_ic       -0.0005    0.0009     0.0046     0.0018     0.0020    -0.0034
+top10_test_ic      -0.0034    0.0043     0.0011    -0.0027    -0.0012    -0.0040
+top10_fresh_ic      0.0009   -0.0008     0.0008     0.0007     0.0030    -0.0001
+top10_test_res     -0.0029    0.0041     0.0024    -0.0019    -0.0013    -0.0031
+top10_fresh_res    -0.0002   -0.0020     0.0018     0.0005     0.0054     0.0018
+top1_test_ic       -0.0017    0.0020     0.0010    -0.0017    -0.0012    -0.0048
+top1_fresh_ic       0.0012   -0.0000     0.0015    -0.0001     0.0028    -0.0009
+top10_maxcorr       0.4904    0.8334     0.6257     0.6523     0.6778     0.4936
+top10_recall        0.0200    0.0200     0.0000     0.0000     0.0000     0.0000
+proposed_recall     0.0028    0.0006     0.0008     0.0000     0.0000     0.0000
+shrink_test         0.0142    0.0191     0.0110     0.0178     0.0201     0.0209
+secs              359.8400  391.9000  5367.0200  4159.0000  4077.9400  9224.2800
+calls               0.0000    0.0000   598.2000   351.4000   315.4000  1081.6000
+valid_frac          0.9214    0.9592     0.8064     0.9659     0.9386     0.9813

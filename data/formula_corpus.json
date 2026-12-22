@@ -1,0 +1,3546 @@
+[
+ {
+  "corpus": "alpha101",
+  "id": "A101_001",
+  "source": "(rank(Ts_ArgMax(SignedPower(((returns < 0) ? stddev(returns, 20) : close), 2.), 5)) - 0.5)",
+  "tree": "(sub (rank (ts_argmax (signedpower (if (lt returns 0) (ts_std returns 20) close) 2) 5)) 0.5)",
+  "abstract": "(sub (rank (ts_argmax (signedpower (if (lt returns C) (ts_std returns W) close) C) W)) C)",
+  "size": 15
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_002",
+  "source": "(-1 * correlation(rank(delta(log(volume), 2)), rank(((close - open) / open)), 6))",
+  "tree": "(mul -1 (ts_corr (rank (delta (log volume) 2)) (rank (div (sub close open) open)) 6))",
+  "abstract": "(mul C (ts_corr (rank (delta (log volume) W)) (rank (div (sub close open) open)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_003",
+  "source": "(-1 * correlation(rank(open), rank(volume), 10))",
+  "tree": "(mul -1 (ts_corr (rank open) (rank volume) 10))",
+  "abstract": "(mul C (ts_corr (rank open) (rank volume) W))",
+  "size": 8
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_004",
+  "source": "(-1 * Ts_Rank(rank(low), 9))",
+  "tree": "(mul -1 (ts_rank (rank low) 9))",
+  "abstract": "(mul C (ts_rank (rank low) W))",
+  "size": 6
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_005",
+  "source": "(rank((open - (sum(vwap, 10) / 10))) * (-1 * abs(rank((close - vwap)))))",
+  "tree": "(mul (rank (sub open (div (ts_sum vwap 10) 10))) (mul -1 (abs (rank (sub close vwap)))))",
+  "abstract": "(mul (rank (sub open (div (ts_sum vwap W) C))) (mul C (abs (rank (sub close vwap)))))",
+  "size": 16
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_006",
+  "source": "(-1 * correlation(open, volume, 10))",
+  "tree": "(mul -1 (ts_corr open volume 10))",
+  "abstract": "(mul C (ts_corr open volume W))",
+  "size": 6
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_007",
+  "source": "((adv20 < volume) ? ((-1 * ts_rank(abs(delta(close, 7)), 60)) * sign(delta(close, 7))) : (-1 * 1))",
+  "tree": "(if (lt (ts_mean amount 20) volume) (mul (mul -1 (ts_rank (abs (delta close 7)) 60)) (sign (delta close 7))) (mul -1 1))",
+  "abstract": "(if (lt (ts_mean amount W) volume) (mul (mul C (ts_rank (abs (delta close W)) W)) (sign (delta close W))) (mul C C))",
+  "size": 22
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_008",
+  "source": "(-1 * rank(((sum(open, 5) * sum(returns, 5)) - delay((sum(open, 5) * sum(returns, 5)), 10))))",
+  "tree": "(mul -1 (rank (sub (mul (ts_sum open 5) (ts_sum returns 5)) (delay (mul (ts_sum open 5) (ts_sum returns 5)) 10))))",
+  "abstract": "(mul C (rank (sub (mul (ts_sum open W) (ts_sum returns W)) (delay (mul (ts_sum open W) (ts_sum returns W)) W))))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_009",
+  "source": "((0 < ts_min(delta(close, 1), 5)) ? delta(close, 1) : ((ts_max(delta(close, 1), 5) < 0) ? delta(close, 1) : (-1 * delta(close, 1))))",
+  "tree": "(if (lt 0 (ts_min (delta close 1) 5)) (delta close 1) (if (lt (ts_max (delta close 1) 5) 0) (delta close 1) (mul -1 (delta close 1))))",
+  "abstract": "(if (lt C (ts_min (delta close W) W)) (delta close W) (if (lt (ts_max (delta close W) W) C) (delta close W) (mul C (delta close W))))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_010",
+  "source": "rank(((0 < ts_min(delta(close, 1), 4)) ? delta(close, 1) : ((ts_max(delta(close, 1), 4) < 0) ? delta(close, 1) : (-1 * delta(close, 1)))))",
+  "tree": "(rank (if (lt 0 (ts_min (delta close 1) 4)) (delta close 1) (if (lt (ts_max (delta close 1) 4) 0) (delta close 1) (mul -1 (delta close 1)))))",
+  "abstract": "(rank (if (lt C (ts_min (delta close W) W)) (delta close W) (if (lt (ts_max (delta close W) W) C) (delta close W) (mul C (delta close W)))))",
+  "size": 28
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_011",
+  "source": "((rank(ts_max((vwap - close), 3)) + rank(ts_min((vwap - close), 3))) * rank(delta(volume, 3)))",
+  "tree": "(mul (add (rank (ts_max (sub vwap close) 3)) (rank (ts_min (sub vwap close) 3))) (rank (delta volume 3)))",
+  "abstract": "(mul (add (rank (ts_max (sub vwap close) W)) (rank (ts_min (sub vwap close) W))) (rank (delta volume W)))",
+  "size": 18
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_012",
+  "source": "(sign(delta(volume, 1)) * (-1 * delta(close, 1)))",
+  "tree": "(mul (sign (delta volume 1)) (mul -1 (delta close 1)))",
+  "abstract": "(mul (sign (delta volume W)) (mul C (delta close W)))",
+  "size": 10
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_013",
+  "source": "(-1 * rank(covariance(rank(close), rank(volume), 5)))",
+  "tree": "(mul -1 (rank (ts_cov (rank close) (rank volume) 5)))",
+  "abstract": "(mul C (rank (ts_cov (rank close) (rank volume) W)))",
+  "size": 9
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_014",
+  "source": "((-1 * rank(delta(returns, 3))) * correlation(open, volume, 10))",
+  "tree": "(mul (mul -1 (rank (delta returns 3))) (ts_corr open volume 10))",
+  "abstract": "(mul (mul C (rank (delta returns W))) (ts_corr open volume W))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_015",
+  "source": "(-1 * sum(rank(correlation(rank(high), rank(volume), 3)), 3))",
+  "tree": "(mul -1 (ts_sum (rank (ts_corr (rank high) (rank volume) 3)) 3))",
+  "abstract": "(mul C (ts_sum (rank (ts_corr (rank high) (rank volume) W)) W))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_016",
+  "source": "(-1 * rank(covariance(rank(high), rank(volume), 5)))",
+  "tree": "(mul -1 (rank (ts_cov (rank high) (rank volume) 5)))",
+  "abstract": "(mul C (rank (ts_cov (rank high) (rank volume) W)))",
+  "size": 9
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_017",
+  "source": "(((-1 * rank(ts_rank(close, 10))) * rank(delta(delta(close, 1), 1))) * rank(ts_rank((volume / adv20), 5)))",
+  "tree": "(mul (mul (mul -1 (rank (ts_rank close 10))) (rank (delta (delta close 1) 1))) (rank (ts_rank (div volume (ts_mean amount 20)) 5)))",
+  "abstract": "(mul (mul (mul C (rank (ts_rank close W))) (rank (delta (delta close W) W))) (rank (ts_rank (div volume (ts_mean amount W)) W)))",
+  "size": 22
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_018",
+  "source": "(-1 * rank(((stddev(abs((close - open)), 5) + (close - open)) + correlation(close, open, 10))))",
+  "tree": "(mul -1 (rank (add (add (ts_std (abs (sub close open)) 5) (sub close open)) (ts_corr close open 10))))",
+  "abstract": "(mul C (rank (add (add (ts_std (abs (sub close open)) W) (sub close open)) (ts_corr close open W))))",
+  "size": 18
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_019",
+  "source": "((-1 * sign(((close - delay(close, 7)) + delta(close, 7)))) * (1 + rank((1 + sum(returns, 250)))))",
+  "tree": "(mul (mul -1 (sign (add (sub close (delay close 7)) (delta close 7)))) (add 1 (rank (add 1 (ts_sum returns 250)))))",
+  "abstract": "(mul (mul C (sign (add (sub close (delay close W)) (delta close W)))) (add C (rank (add C (ts_sum returns W)))))",
+  "size": 21
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_020",
+  "source": "(((-1 * rank((open - delay(high, 1)))) * rank((open - delay(close, 1)))) * rank((open - delay(low, 1))))",
+  "tree": "(mul (mul (mul -1 (rank (sub open (delay high 1)))) (rank (sub open (delay close 1)))) (rank (sub open (delay low 1))))",
+  "abstract": "(mul (mul (mul C (rank (sub open (delay high W)))) (rank (sub open (delay close W)))) (rank (sub open (delay low W))))",
+  "size": 22
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_021",
+  "source": "((((sum(close, 8) / 8) + stddev(close, 8)) < (sum(close, 2) / 2)) ? (-1 * 1) : (((sum(close, 2) / 2) < ((sum(close, 8) / 8) - stddev(close, 8))) ? 1 : (((1 < (volume / adv20)) || ((volume / adv20) == 1)) ? 1 : (-1 * 1))))",
+  "tree": "(if (lt (add (div (ts_sum close 8) 8) (ts_std close 8)) (div (ts_sum close 2) 2)) (mul -1 1) (if (lt (div (ts_sum close 2) 2) (sub (div (ts_sum close 8) 8) (ts_std close 8))) 1 (if (or (lt 1 (div volume (ts_mean amount 20))) (eq (div volume (ts_mean amount 20)) 1)) 1 (mul -1 1))))",
+  "abstract": "(if (lt (add (div (ts_sum close W) C) (ts_std close W)) (div (ts_sum close W) C)) (mul C C) (if (lt (div (ts_sum close W) C) (sub (div (ts_sum close W) C) (ts_std close W))) C (if (or (lt C (div volume (ts_mean amount W))) (eq (div volume (ts_mean amount W)) C)) C (mul C C))))",
+  "size": 56
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_022",
+  "source": "(-1 * (delta(correlation(high, volume, 5), 5) * rank(stddev(close, 20))))",
+  "tree": "(mul -1 (mul (delta (ts_corr high volume 5) 5) (rank (ts_std close 20))))",
+  "abstract": "(mul C (mul (delta (ts_corr high volume W) W) (rank (ts_std close W))))",
+  "size": 13
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_023",
+  "source": "(((sum(high, 20) / 20) < high) ? (-1 * delta(high, 2)) : 0)",
+  "tree": "(if (lt (div (ts_sum high 20) 20) high) (mul -1 (delta high 2)) 0)",
+  "abstract": "(if (lt (div (ts_sum high W) C) high) (mul C (delta high W)) C)",
+  "size": 14
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_024",
+  "source": "((((delta((sum(close, 100) / 100), 100) / delay(close, 100)) < 0.05) || ((delta((sum(close, 100) / 100), 100) / delay(close, 100)) == 0.05)) ? (-1 * (close - ts_min(close, 100))) : (-1 * delta(close, 3)))",
+  "tree": "(if (or (lt (div (delta (div (ts_sum close 100) 100) 100) (delay close 100)) 0.05) (eq (div (delta (div (ts_sum close 100) 100) 100) (delay close 100)) 0.05)) (mul -1 (sub close (ts_min close 100))) (mul -1 (delta close 3)))",
+  "abstract": "(if (or (lt (div (delta (div (ts_sum close W) C) W) (delay close W)) C) (eq (div (delta (div (ts_sum close W) C) W) (delay close W)) C)) (mul C (sub close (ts_min close W))) (mul C (delta close W)))",
+  "size": 40
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_025",
+  "source": "rank(((((-1 * returns) * adv20) * vwap) * (high - close)))",
+  "tree": "(rank (mul (mul (mul (mul -1 returns) (ts_mean amount 20)) vwap) (sub high close)))",
+  "abstract": "(rank (mul (mul (mul (mul C returns) (ts_mean amount W)) vwap) (sub high close)))",
+  "size": 14
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_026",
+  "source": "(-1 * ts_max(correlation(ts_rank(volume, 5), ts_rank(high, 5), 5), 3))",
+  "tree": "(mul -1 (ts_max (ts_corr (ts_rank volume 5) (ts_rank high 5) 5) 3))",
+  "abstract": "(mul C (ts_max (ts_corr (ts_rank volume W) (ts_rank high W) W) W))",
+  "size": 12
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_027",
+  "source": "((0.5 < rank((sum(correlation(rank(volume), rank(vwap), 6), 2) / 2.0))) ? (-1 * 1) : 1)",
+  "tree": "(if (lt 0.5 (rank (div (ts_sum (ts_corr (rank volume) (rank vwap) 6) 2) 2))) (mul -1 1) 1)",
+  "abstract": "(if (lt C (rank (div (ts_sum (ts_corr (rank volume) (rank vwap) W) W) C))) (mul C C) C)",
+  "size": 18
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_028",
+  "source": "scale(((correlation(adv20, low, 5) + ((high + low) / 2)) - close))",
+  "tree": "(scale (sub (add (ts_corr (ts_mean amount 20) low 5) (div (add high low) 2)) close))",
+  "abstract": "(scale (sub (add (ts_corr (ts_mean amount W) low W) (div (add high low) C)) close))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_029",
+  "source": "(min(product(rank(rank(scale(log(sum(ts_min(rank(rank((-1 * rank(delta((close - 1), 5))))), 2), 1))))), 1), 5) + ts_rank(delay((-1 * returns), 6), 5))",
+  "tree": "(add (ts_min (ts_prod (rank (rank (scale (log (ts_sum (ts_min (rank (rank (mul -1 (rank (delta (sub close 1) 5))))) 2) 1))))) 1) 5) (ts_rank (delay (mul -1 returns) 6) 5))",
+  "abstract": "(add (ts_min (ts_prod (rank (rank (scale (log (ts_sum (ts_min (rank (rank (mul C (rank (delta (sub close C) W))))) W) W))))) W) W) (ts_rank (delay (mul C returns) W) W))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_030",
+  "source": "(((1.0 - rank(((sign((close - delay(close, 1))) + sign((delay(close, 1) - delay(close, 2)))) + sign((delay(close, 2) - delay(close, 3)))))) * sum(volume, 5)) / sum(volume, 20))",
+  "tree": "(div (mul (sub 1 (rank (add (add (sign (sub close (delay close 1))) (sign (sub (delay close 1) (delay close 2)))) (sign (sub (delay close 2) (delay close 3)))))) (ts_sum volume 5)) (ts_sum volume 20))",
+  "abstract": "(div (mul (sub C (rank (add (add (sign (sub close (delay close W))) (sign (sub (delay close W) (delay close W)))) (sign (sub (delay close W) (delay close W)))))) (ts_sum volume W)) (ts_sum volume W))",
+  "size": 35
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_031",
+  "source": "((rank(rank(rank(decay_linear((-1 * rank(rank(delta(close, 10)))), 10)))) + rank((-1 * delta(close, 3)))) + sign(scale(correlation(adv20, low, 12))))",
+  "tree": "(add (add (rank (rank (rank (decay_linear (mul -1 (rank (rank (delta close 10)))) 10)))) (rank (mul -1 (delta close 3)))) (sign (scale (ts_corr (ts_mean amount 20) low 12))))",
+  "abstract": "(add (add (rank (rank (rank (decay_linear (mul C (rank (rank (delta close W)))) W)))) (rank (mul C (delta close W)))) (sign (scale (ts_corr (ts_mean amount W) low W))))",
+  "size": 28
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_032",
+  "source": "(scale(((sum(close, 7) / 7) - close)) + (20 * scale(correlation(vwap, delay(close, 5), 230))))",
+  "tree": "(add (scale (sub (div (ts_sum close 7) 7) close)) (mul 20 (scale (ts_corr vwap (delay close 5) 230))))",
+  "abstract": "(add (scale (sub (div (ts_sum close W) C) close)) (mul C (scale (ts_corr vwap (delay close W) W))))",
+  "size": 18
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_033",
+  "source": "rank((-1 * ((1 - (open / close))^1)))",
+  "tree": "(rank (mul -1 (pow (sub 1 (div open close)) 1)))",
+  "abstract": "(rank (mul C (pow (sub C (div open close)) C)))",
+  "size": 10
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_034",
+  "source": "rank(((1 - rank((stddev(returns, 2) / stddev(returns, 5)))) + (1 - rank(delta(close, 1)))))",
+  "tree": "(rank (add (sub 1 (rank (div (ts_std returns 2) (ts_std returns 5)))) (sub 1 (rank (delta close 1)))))",
+  "abstract": "(rank (add (sub C (rank (div (ts_std returns W) (ts_std returns W)))) (sub C (rank (delta close W)))))",
+  "size": 18
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_035",
+  "source": "((Ts_Rank(volume, 32) * (1 - Ts_Rank(((close + high) - low), 16))) * (1 - Ts_Rank(returns, 32)))",
+  "tree": "(mul (mul (ts_rank volume 32) (sub 1 (ts_rank (sub (add close high) low) 16))) (sub 1 (ts_rank returns 32)))",
+  "abstract": "(mul (mul (ts_rank volume W) (sub C (ts_rank (sub (add close high) low) W))) (sub C (ts_rank returns W)))",
+  "size": 19
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_036",
+  "source": "(((((2.21 * rank(correlation((close - open), delay(volume, 1), 15))) + (0.7 * rank((open - close)))) + (0.73 * rank(Ts_Rank(delay((-1 * returns), 6), 5)))) + rank(abs(correlation(vwap, adv20, 6)))) + (0.6 * rank((((sum(close, 200) / 200) - open) * (close - open)))))",
+  "tree": "(add (add (add (add (mul 2.21 (rank (ts_corr (sub close open) (delay volume 1) 15))) (mul 0.7 (rank (sub open close)))) (mul 0.73 (rank (ts_rank (delay (mul -1 returns) 6) 5)))) (rank (abs (ts_corr vwap (ts_mean amount 20) 6)))) (mul 0.6 (rank (mul (sub (div (ts_sum close 200) 200) open) (sub close open)))))",
+  "abstract": "(add (add (add (add (mul C (rank (ts_corr (sub close open) (delay volume W) W))) (mul C (rank (sub open close)))) (mul C (rank (ts_rank (delay (mul C returns) W) W)))) (rank (abs (ts_corr vwap (ts_mean amount W) W)))) (mul C (rank (mul (sub (div (ts_sum close W) C) open) (sub close open)))))",
+  "size": 53
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_037",
+  "source": "(rank(correlation(delay((open - close), 1), close, 200)) + rank((open - close)))",
+  "tree": "(add (rank (ts_corr (delay (sub open close) 1) close 200)) (rank (sub open close)))",
+  "abstract": "(add (rank (ts_corr (delay (sub open close) W) close W)) (rank (sub open close)))",
+  "size": 14
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_038",
+  "source": "((-1 * rank(Ts_Rank(close, 10))) * rank((close / open)))",
+  "tree": "(mul (mul -1 (rank (ts_rank close 10))) (rank (div close open)))",
+  "abstract": "(mul (mul C (rank (ts_rank close W))) (rank (div close open)))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_039",
+  "source": "((-1 * rank((delta(close, 7) * (1 - rank(decay_linear((volume / adv20), 9)))))) * (1 + rank(sum(returns, 250))))",
+  "tree": "(mul (mul -1 (rank (mul (delta close 7) (sub 1 (rank (decay_linear (div volume (ts_mean amount 20)) 9)))))) (add 1 (rank (ts_sum returns 250))))",
+  "abstract": "(mul (mul C (rank (mul (delta close W) (sub C (rank (decay_linear (div volume (ts_mean amount W)) W)))))) (add C (rank (ts_sum returns W))))",
+  "size": 24
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_040",
+  "source": "((-1 * rank(stddev(high, 10))) * correlation(high, volume, 10))",
+  "tree": "(mul (mul -1 (rank (ts_std high 10))) (ts_corr high volume 10))",
+  "abstract": "(mul (mul C (rank (ts_std high W))) (ts_corr high volume W))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_041",
+  "source": "(((high * low)^0.5) - vwap)",
+  "tree": "(sub (pow (mul high low) 0.5) vwap)",
+  "abstract": "(sub (pow (mul high low) C) vwap)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_042",
+  "source": "(rank((vwap - close)) / rank((vwap + close)))",
+  "tree": "(div (rank (sub vwap close)) (rank (add vwap close)))",
+  "abstract": "(div (rank (sub vwap close)) (rank (add vwap close)))",
+  "size": 9
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_043",
+  "source": "(ts_rank((volume / adv20), 20) * ts_rank((-1 * delta(close, 7)), 8))",
+  "tree": "(mul (ts_rank (div volume (ts_mean amount 20)) 20) (ts_rank (mul -1 (delta close 7)) 8))",
+  "abstract": "(mul (ts_rank (div volume (ts_mean amount W)) W) (ts_rank (mul C (delta close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_044",
+  "source": "(-1 * correlation(high, rank(volume), 5))",
+  "tree": "(mul -1 (ts_corr high (rank volume) 5))",
+  "abstract": "(mul C (ts_corr high (rank volume) W))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_045",
+  "source": "(-1 * ((rank((sum(delay(close, 5), 20) / 20)) * correlation(close, volume, 2)) * rank(correlation(sum(close, 5), sum(close, 20), 2))))",
+  "tree": "(mul -1 (mul (mul (rank (div (ts_sum (delay close 5) 20) 20)) (ts_corr close volume 2)) (rank (ts_corr (ts_sum close 5) (ts_sum close 20) 2))))",
+  "abstract": "(mul C (mul (mul (rank (div (ts_sum (delay close W) W) C)) (ts_corr close volume W)) (rank (ts_corr (ts_sum close W) (ts_sum close W) W))))",
+  "size": 25
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_046",
+  "source": "((0.25 < (((delay(close, 20) - delay(close, 10)) / 10) - ((delay(close, 10) - close) / 10))) ? (-1 * 1) : (((((delay(close, 20) - delay(close, 10)) / 10) - ((delay(close, 10) - close) / 10)) < 0) ? 1 : ((-1 * 1) * (close - delay(close, 1)))))",
+  "tree": "(if (lt 0.25 (sub (div (sub (delay close 20) (delay close 10)) 10) (div (sub (delay close 10) close) 10))) (mul -1 1) (if (lt (sub (div (sub (delay close 20) (delay close 10)) 10) (div (sub (delay close 10) close) 10)) 0) 1 (mul (mul -1 1) (sub close (delay close 1)))))",
+  "abstract": "(if (lt C (sub (div (sub (delay close W) (delay close W)) C) (div (sub (delay close W) close) C))) (mul C C) (if (lt (sub (div (sub (delay close W) (delay close W)) C) (div (sub (delay close W) close) C)) C) C (mul (mul C C) (sub close (delay close W)))))",
+  "size": 53
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_047",
+  "source": "((((rank((1 / close)) * volume) / adv20) * ((high * rank((high - close))) / (sum(high, 5) / 5))) - rank((vwap - delay(vwap, 5))))",
+  "tree": "(sub (mul (div (mul (rank (div 1 close)) volume) (ts_mean amount 20)) (div (mul high (rank (sub high close))) (div (ts_sum high 5) 5))) (rank (sub vwap (delay vwap 5))))",
+  "abstract": "(sub (mul (div (mul (rank (div C close)) volume) (ts_mean amount W)) (div (mul high (rank (sub high close))) (div (ts_sum high W) C))) (rank (sub vwap (delay vwap W))))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_048",
+  "source": "(indneutralize(((correlation(delta(close, 1), delta(delay(close, 1), 1), 250) * delta(close, 1)) / close), IndClass.subindustry) / sum(((delta(close, 1) / delay(close, 1))^2), 250))",
+  "tree": "(div (indneutralize (div (mul (ts_corr (delta close 1) (delta (delay close 1) 1) 250) (delta close 1)) close) indclass.subindustry) (ts_sum (pow (div (delta close 1) (delay close 1)) 2) 250))",
+  "abstract": "(div (indneutralize (div (mul (ts_corr (delta close W) (delta (delay close W) W) W) (delta close W)) close) indclass.subindustry) (ts_sum (pow (div (delta close W) (delay close W)) C) W))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_049",
+  "source": "(((((delay(close, 20) - delay(close, 10)) / 10) - ((delay(close, 10) - close) / 10)) < (-1 * 0.1)) ? 1 : ((-1 * 1) * (close - delay(close, 1))))",
+  "tree": "(if (lt (sub (div (sub (delay close 20) (delay close 10)) 10) (div (sub (delay close 10) close) 10)) (mul -1 0.1)) 1 (mul (mul -1 1) (sub close (delay close 1))))",
+  "abstract": "(if (lt (sub (div (sub (delay close W) (delay close W)) C) (div (sub (delay close W) close) C)) (mul C C)) C (mul (mul C C) (sub close (delay close W))))",
+  "size": 32
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_050",
+  "source": "(-1 * ts_max(rank(correlation(rank(volume), rank(vwap), 5)), 5))",
+  "tree": "(mul -1 (ts_max (rank (ts_corr (rank volume) (rank vwap) 5)) 5))",
+  "abstract": "(mul C (ts_max (rank (ts_corr (rank volume) (rank vwap) W)) W))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_051",
+  "source": "(((((delay(close, 20) - delay(close, 10)) / 10) - ((delay(close, 10) - close) / 10)) < (-1 * 0.05)) ? 1 : ((-1 * 1) * (close - delay(close, 1))))",
+  "tree": "(if (lt (sub (div (sub (delay close 20) (delay close 10)) 10) (div (sub (delay close 10) close) 10)) (mul -1 0.05)) 1 (mul (mul -1 1) (sub close (delay close 1))))",
+  "abstract": "(if (lt (sub (div (sub (delay close W) (delay close W)) C) (div (sub (delay close W) close) C)) (mul C C)) C (mul (mul C C) (sub close (delay close W))))",
+  "size": 32
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_052",
+  "source": "((((-1 * ts_min(low, 5)) + delay(ts_min(low, 5), 5)) * rank(((sum(returns, 240) - sum(returns, 20)) / 220))) * ts_rank(volume, 5))",
+  "tree": "(mul (mul (add (mul -1 (ts_min low 5)) (delay (ts_min low 5) 5)) (rank (div (sub (ts_sum returns 240) (ts_sum returns 20)) 220))) (ts_rank volume 5))",
+  "abstract": "(mul (mul (add (mul C (ts_min low W)) (delay (ts_min low W) W)) (rank (div (sub (ts_sum returns W) (ts_sum returns W)) C))) (ts_rank volume W))",
+  "size": 26
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_053",
+  "source": "(-1 * delta((((close - low) - (high - close)) / (close - low)), 9))",
+  "tree": "(mul -1 (delta (div (sub (sub close low) (sub high close)) (sub close low)) 9))",
+  "abstract": "(mul C (delta (div (sub (sub close low) (sub high close)) (sub close low)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_054",
+  "source": "((-1 * ((low - close) * (open^5))) / ((low - high) * (close^5)))",
+  "tree": "(div (mul -1 (mul (sub low close) (pow open 5))) (mul (sub low high) (pow close 5)))",
+  "abstract": "(div (mul C (mul (sub low close) (pow open C))) (mul (sub low high) (pow close C)))",
+  "size": 17
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_055",
+  "source": "(-1 * correlation(rank(((close - ts_min(low, 12)) / (ts_max(high, 12) - ts_min(low, 12)))), rank(volume), 6))",
+  "tree": "(mul -1 (ts_corr (rank (div (sub close (ts_min low 12)) (sub (ts_max high 12) (ts_min low 12)))) (rank volume) 6))",
+  "abstract": "(mul C (ts_corr (rank (div (sub close (ts_min low W)) (sub (ts_max high W) (ts_min low W)))) (rank volume) W))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_056",
+  "source": "(0 - (1 * (rank((sum(returns, 10) / sum(sum(returns, 2), 3))) * rank((returns * cap)))))",
+  "tree": "(sub 0 (mul 1 (mul (rank (div (ts_sum returns 10) (ts_sum (ts_sum returns 2) 3))) (rank (mul returns cap)))))",
+  "abstract": "(sub C (mul C (mul (rank (div (ts_sum returns W) (ts_sum (ts_sum returns W) W))) (rank (mul returns cap)))))",
+  "size": 19
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_057",
+  "source": "(0 - (1 * ((close - vwap) / decay_linear(rank(ts_argmax(close, 30)), 2))))",
+  "tree": "(sub 0 (mul 1 (div (sub close vwap) (decay_linear (rank (ts_argmax close 30)) 2))))",
+  "abstract": "(sub C (mul C (div (sub close vwap) (decay_linear (rank (ts_argmax close W)) W))))",
+  "size": 14
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_058",
+  "source": "(-1 * Ts_Rank(decay_linear(correlation(IndNeutralize(vwap, IndClass.sector), volume, 3.92795), 7.89291), 5.50322))",
+  "tree": "(mul -1 (ts_rank (decay_linear (ts_corr (indneutralize vwap indclass.sector) volume 3.92795) 7.89291) 5.50322))",
+  "abstract": "(mul C (ts_rank (decay_linear (ts_corr (indneutralize vwap indclass.sector) volume W) W) W))",
+  "size": 12
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_059",
+  "source": "(-1 * Ts_Rank(decay_linear(correlation(IndNeutralize(((vwap * 0.728317) + (vwap * (1 - 0.728317))), IndClass.industry), volume, 4.25197), 16.2289), 8.19648))",
+  "tree": "(mul -1 (ts_rank (decay_linear (ts_corr (indneutralize (add (mul vwap 0.728317) (mul vwap (sub 1 0.728317))) indclass.industry) volume 4.25197) 16.2289) 8.19648))",
+  "abstract": "(mul C (ts_rank (decay_linear (ts_corr (indneutralize (add (mul vwap C) (mul vwap (sub C C))) indclass.industry) volume W) W) W))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_060",
+  "source": "(0 - (1 * ((2 * scale(rank(((((close - low) - (high - close)) / (high - low)) * volume)))) - scale(rank(ts_argmax(close, 10))))))",
+  "tree": "(sub 0 (mul 1 (sub (mul 2 (scale (rank (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume)))) (scale (rank (ts_argmax close 10))))))",
+  "abstract": "(sub C (mul C (sub (mul C (scale (rank (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume)))) (scale (rank (ts_argmax close W))))))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_061",
+  "source": "(rank((vwap - ts_min(vwap, 16.1219))) < rank(correlation(vwap, adv180, 17.9282)))",
+  "tree": "(lt (rank (sub vwap (ts_min vwap 16.1219))) (rank (ts_corr vwap (ts_mean amount 180) 17.9282)))",
+  "abstract": "(lt (rank (sub vwap (ts_min vwap W))) (rank (ts_corr vwap (ts_mean amount W) W)))",
+  "size": 14
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_062",
+  "source": "((rank(correlation(vwap, sum(adv20, 22.4101), 9.91009)) < rank(((rank(open) + rank(open)) < (rank(((high + low) / 2)) + rank(high))))) * -1)",
+  "tree": "(mul (lt (rank (ts_corr vwap (ts_sum (ts_mean amount 20) 22.4101) 9.91009)) (rank (lt (add (rank open) (rank open)) (add (rank (div (add high low) 2)) (rank high))))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr vwap (ts_sum (ts_mean amount W) W) W)) (rank (lt (add (rank open) (rank open)) (add (rank (div (add high low) C)) (rank high))))) C)",
+  "size": 28
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_063",
+  "source": "((rank(decay_linear(delta(IndNeutralize(close, IndClass.industry), 2.25164), 8.22237)) - rank(decay_linear(correlation(((vwap * 0.318108) + (open * (1 - 0.318108))), sum(adv180, 37.2467), 13.557), 12.2883))) * -1)",
+  "tree": "(mul (sub (rank (decay_linear (delta (indneutralize close indclass.industry) 2.25164) 8.22237)) (rank (decay_linear (ts_corr (add (mul vwap 0.318108) (mul open (sub 1 0.318108))) (ts_sum (ts_mean amount 180) 37.2467) 13.557) 12.2883))) -1)",
+  "abstract": "(mul (sub (rank (decay_linear (delta (indneutralize close indclass.industry) W) W)) (rank (decay_linear (ts_corr (add (mul vwap C) (mul open (sub C C))) (ts_sum (ts_mean amount W) W) W) W))) C)",
+  "size": 30
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_064",
+  "source": "((rank(correlation(sum(((open * 0.178404) + (low * (1 - 0.178404))), 12.7054), sum(adv120, 12.7054), 16.6208)) < rank(delta(((((high + low) / 2) * 0.178404) + (vwap * (1 - 0.178404))), 3.69741))) * -1)",
+  "tree": "(mul (lt (rank (ts_corr (ts_sum (add (mul open 0.178404) (mul low (sub 1 0.178404))) 12.7054) (ts_sum (ts_mean amount 120) 12.7054) 16.6208)) (rank (delta (add (mul (div (add high low) 2) 0.178404) (mul vwap (sub 1 0.178404))) 3.69741))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr (ts_sum (add (mul open C) (mul low (sub C C))) W) (ts_sum (ts_mean amount W) W) W)) (rank (delta (add (mul (div (add high low) C) C) (mul vwap (sub C C))) W))) C)",
+  "size": 38
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_065",
+  "source": "((rank(correlation(((open * 0.00817205) + (vwap * (1 - 0.00817205))), sum(adv60, 8.6911), 6.40374)) < rank((open - ts_min(open, 13.635)))) * -1)",
+  "tree": "(mul (lt (rank (ts_corr (add (mul open 0.00817205) (mul vwap (sub 1 0.00817205))) (ts_sum (ts_mean amount 60) 8.6911) 6.40374)) (rank (sub open (ts_min open 13.635)))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr (add (mul open C) (mul vwap (sub C C))) (ts_sum (ts_mean amount W) W) W)) (rank (sub open (ts_min open W)))) C)",
+  "size": 26
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_066",
+  "source": "((rank(decay_linear(delta(vwap, 3.51013), 7.23052)) + Ts_Rank(decay_linear(((((low * 0.96633) + (low * (1 - 0.96633))) - vwap) / (open - ((high + low) / 2))), 11.4157), 6.72611)) * -1)",
+  "tree": "(mul (add (rank (decay_linear (delta vwap 3.51013) 7.23052)) (ts_rank (decay_linear (div (sub (add (mul low 0.96633) (mul low (sub 1 0.96633))) vwap) (sub open (div (add high low) 2))) 11.4157) 6.72611)) -1)",
+  "abstract": "(mul (add (rank (decay_linear (delta vwap W) W)) (ts_rank (decay_linear (div (sub (add (mul low C) (mul low (sub C C))) vwap) (sub open (div (add high low) C))) W) W)) C)",
+  "size": 32
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_067",
+  "source": "((rank((high - ts_min(high, 2.14593)))^rank(correlation(IndNeutralize(vwap, IndClass.sector), IndNeutralize(adv20, IndClass.subindustry), 6.02936))) * -1)",
+  "tree": "(mul (pow (rank (sub high (ts_min high 2.14593))) (rank (ts_corr (indneutralize vwap indclass.sector) (indneutralize (ts_mean amount 20) indclass.subindustry) 6.02936))) -1)",
+  "abstract": "(mul (pow (rank (sub high (ts_min high W))) (rank (ts_corr (indneutralize vwap indclass.sector) (indneutralize (ts_mean amount W) indclass.subindustry) W))) C)",
+  "size": 20
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_068",
+  "source": "((Ts_Rank(correlation(rank(high), rank(adv15), 8.91644), 13.9333) < rank(delta(((close * 0.518371) + (low * (1 - 0.518371))), 1.06157))) * -1)",
+  "tree": "(mul (lt (ts_rank (ts_corr (rank high) (rank (ts_mean amount 15)) 8.91644) 13.9333) (rank (delta (add (mul close 0.518371) (mul low (sub 1 0.518371))) 1.06157))) -1)",
+  "abstract": "(mul (lt (ts_rank (ts_corr (rank high) (rank (ts_mean amount W)) W) W) (rank (delta (add (mul close C) (mul low (sub C C))) W))) C)",
+  "size": 25
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_069",
+  "source": "((rank(ts_max(delta(IndNeutralize(vwap, IndClass.industry), 2.72412), 4.79344))^Ts_Rank(correlation(((close * 0.490655) + (vwap * (1 - 0.490655))), adv20, 4.92416), 9.0615)) * -1)",
+  "tree": "(mul (pow (rank (ts_max (delta (indneutralize vwap indclass.industry) 2.72412) 4.79344)) (ts_rank (ts_corr (add (mul close 0.490655) (mul vwap (sub 1 0.490655))) (ts_mean amount 20) 4.92416) 9.0615)) -1)",
+  "abstract": "(mul (pow (rank (ts_max (delta (indneutralize vwap indclass.industry) W) W)) (ts_rank (ts_corr (add (mul close C) (mul vwap (sub C C))) (ts_mean amount W) W) W)) C)",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_070",
+  "source": "((rank(delta(vwap, 1.29456))^Ts_Rank(correlation(IndNeutralize(close, IndClass.industry), adv50, 17.8256), 17.9171)) * -1)",
+  "tree": "(mul (pow (rank (delta vwap 1.29456)) (ts_rank (ts_corr (indneutralize close indclass.industry) (ts_mean amount 50) 17.8256) 17.9171)) -1)",
+  "abstract": "(mul (pow (rank (delta vwap W)) (ts_rank (ts_corr (indneutralize close indclass.industry) (ts_mean amount W) W) W)) C)",
+  "size": 17
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_071",
+  "source": "max(Ts_Rank(decay_linear(correlation(Ts_Rank(close, 3.43976), Ts_Rank(adv180, 12.0647), 18.0175), 4.20501), 15.6948), Ts_Rank(decay_linear((rank(((low + open) - (vwap + vwap)))^2), 16.4662), 4.4388))",
+  "tree": "(elem_max (ts_rank (decay_linear (ts_corr (ts_rank close 3.43976) (ts_rank (ts_mean amount 180) 12.0647) 18.0175) 4.20501) 15.6948) (ts_rank (decay_linear (pow (rank (sub (add low open) (add vwap vwap))) 2) 16.4662) 4.4388))",
+  "abstract": "(elem_max (ts_rank (decay_linear (ts_corr (ts_rank close W) (ts_rank (ts_mean amount W) W) W) W) W) (ts_rank (decay_linear (pow (rank (sub (add low open) (add vwap vwap))) C) W) W))",
+  "size": 29
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_072",
+  "source": "(rank(decay_linear(correlation(((high + low) / 2), adv40, 8.93345), 10.1519)) / rank(decay_linear(correlation(Ts_Rank(vwap, 3.72469), Ts_Rank(volume, 18.5188), 6.86671), 2.95011)))",
+  "tree": "(div (rank (decay_linear (ts_corr (div (add high low) 2) (ts_mean amount 40) 8.93345) 10.1519)) (rank (decay_linear (ts_corr (ts_rank vwap 3.72469) (ts_rank volume 18.5188) 6.86671) 2.95011)))",
+  "abstract": "(div (rank (decay_linear (ts_corr (div (add high low) C) (ts_mean amount W) W) W)) (rank (decay_linear (ts_corr (ts_rank vwap W) (ts_rank volume W) W) W)))",
+  "size": 25
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_073",
+  "source": "(max(rank(decay_linear(delta(vwap, 4.72775), 2.91864)), Ts_Rank(decay_linear(((delta(((open * 0.147155) + (low * (1 - 0.147155))), 2.03608) / ((open * 0.147155) + (low * (1 - 0.147155)))) * -1), 3.33829), 16.7411)) * -1)",
+  "tree": "(mul (elem_max (rank (decay_linear (delta vwap 4.72775) 2.91864)) (ts_rank (decay_linear (mul (div (delta (add (mul open 0.147155) (mul low (sub 1 0.147155))) 2.03608) (add (mul open 0.147155) (mul low (sub 1 0.147155)))) -1) 3.33829) 16.7411)) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (delta vwap W) W)) (ts_rank (decay_linear (mul (div (delta (add (mul open C) (mul low (sub C C))) W) (add (mul open C) (mul low (sub C C)))) C) W) W)) C)",
+  "size": 36
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_074",
+  "source": "((rank(correlation(close, sum(adv30, 37.4843), 15.1365)) < rank(correlation(rank(((high * 0.0261661) + (vwap * (1 - 0.0261661)))), rank(volume), 11.4791))) * -1)",
+  "tree": "(mul (lt (rank (ts_corr close (ts_sum (ts_mean amount 30) 37.4843) 15.1365)) (rank (ts_corr (rank (add (mul high 0.0261661) (mul vwap (sub 1 0.0261661)))) (rank volume) 11.4791))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr close (ts_sum (ts_mean amount W) W) W)) (rank (ts_corr (rank (add (mul high C) (mul vwap (sub C C)))) (rank volume) W))) C)",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_075",
+  "source": "(rank(correlation(vwap, volume, 4.24304)) < rank(correlation(rank(low), rank(adv50), 12.4413)))",
+  "tree": "(lt (rank (ts_corr vwap volume 4.24304)) (rank (ts_corr (rank low) (rank (ts_mean amount 50)) 12.4413)))",
+  "abstract": "(lt (rank (ts_corr vwap volume W)) (rank (ts_corr (rank low) (rank (ts_mean amount W)) W)))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_076",
+  "source": "(max(rank(decay_linear(delta(vwap, 1.24383), 11.8259)), Ts_Rank(decay_linear(Ts_Rank(correlation(IndNeutralize(low, IndClass.sector), adv81, 8.14941), 19.569), 17.1543), 19.383)) * -1)",
+  "tree": "(mul (elem_max (rank (decay_linear (delta vwap 1.24383) 11.8259)) (ts_rank (decay_linear (ts_rank (ts_corr (indneutralize low indclass.sector) (ts_mean amount 81) 8.14941) 19.569) 17.1543) 19.383)) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (delta vwap W) W)) (ts_rank (decay_linear (ts_rank (ts_corr (indneutralize low indclass.sector) (ts_mean amount W) W) W) W) W)) C)",
+  "size": 23
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_077",
+  "source": "min(rank(decay_linear(((((high + low) / 2) + high) - (vwap + high)), 20.0451)), rank(decay_linear(correlation(((high + low) / 2), adv40, 3.1614), 5.64125)))",
+  "tree": "(elem_min (rank (decay_linear (sub (add (div (add high low) 2) high) (add vwap high)) 20.0451)) (rank (decay_linear (ts_corr (div (add high low) 2) (ts_mean amount 40) 3.1614) 5.64125)))",
+  "abstract": "(elem_min (rank (decay_linear (sub (add (div (add high low) C) high) (add vwap high)) W)) (rank (decay_linear (ts_corr (div (add high low) C) (ts_mean amount W) W) W)))",
+  "size": 28
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_078",
+  "source": "(rank(correlation(sum(((low * 0.352233) + (vwap * (1 - 0.352233))), 19.7428), sum(adv40, 19.7428), 6.83313))^rank(correlation(rank(vwap), rank(volume), 5.77492)))",
+  "tree": "(pow (rank (ts_corr (ts_sum (add (mul low 0.352233) (mul vwap (sub 1 0.352233))) 19.7428) (ts_sum (ts_mean amount 40) 19.7428) 6.83313)) (rank (ts_corr (rank vwap) (rank volume) 5.77492)))",
+  "abstract": "(pow (rank (ts_corr (ts_sum (add (mul low C) (mul vwap (sub C C))) W) (ts_sum (ts_mean amount W) W) W)) (rank (ts_corr (rank vwap) (rank volume) W)))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_079",
+  "source": "(rank(delta(IndNeutralize(((close * 0.60733) + (open * (1 - 0.60733))), IndClass.sector), 1.23438)) < rank(correlation(Ts_Rank(vwap, 3.60973), Ts_Rank(adv150, 9.18637), 14.6644)))",
+  "tree": "(lt (rank (delta (indneutralize (add (mul close 0.60733) (mul open (sub 1 0.60733))) indclass.sector) 1.23438)) (rank (ts_corr (ts_rank vwap 3.60973) (ts_rank (ts_mean amount 150) 9.18637) 14.6644)))",
+  "abstract": "(lt (rank (delta (indneutralize (add (mul close C) (mul open (sub C C))) indclass.sector) W)) (rank (ts_corr (ts_rank vwap W) (ts_rank (ts_mean amount W) W) W)))",
+  "size": 26
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_080",
+  "source": "((rank(Sign(delta(IndNeutralize(((open * 0.868128) + (high * (1 - 0.868128))), IndClass.industry), 4.04545)))^Ts_Rank(correlation(high, adv10, 5.11456), 5.53756)) * -1)",
+  "tree": "(mul (pow (rank (sign (delta (indneutralize (add (mul open 0.868128) (mul high (sub 1 0.868128))) indclass.industry) 4.04545))) (ts_rank (ts_corr high (ts_mean amount 10) 5.11456) 5.53756)) -1)",
+  "abstract": "(mul (pow (rank (sign (delta (indneutralize (add (mul open C) (mul high (sub C C))) indclass.industry) W))) (ts_rank (ts_corr high (ts_mean amount W) W) W)) C)",
+  "size": 26
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_081",
+  "source": "((rank(Log(product(rank((rank(correlation(vwap, sum(adv10, 49.6054), 8.47743))^4)), 14.9655))) < rank(correlation(rank(vwap), rank(volume), 5.07914))) * -1)",
+  "tree": "(mul (lt (rank (log (ts_prod (rank (pow (rank (ts_corr vwap (ts_sum (ts_mean amount 10) 49.6054) 8.47743)) 4)) 14.9655))) (rank (ts_corr (rank vwap) (rank volume) 5.07914))) -1)",
+  "abstract": "(mul (lt (rank (log (ts_prod (rank (pow (rank (ts_corr vwap (ts_sum (ts_mean amount W) W) W)) C)) W))) (rank (ts_corr (rank vwap) (rank volume) W))) C)",
+  "size": 26
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_082",
+  "source": "(min(rank(decay_linear(delta(open, 1.46063), 14.8717)), Ts_Rank(decay_linear(correlation(IndNeutralize(volume, IndClass.sector), ((open * 0.634196) + (open * (1 - 0.634196))), 17.4842), 6.92131), 13.4283)) * -1)",
+  "tree": "(mul (elem_min (rank (decay_linear (delta open 1.46063) 14.8717)) (ts_rank (decay_linear (ts_corr (indneutralize volume indclass.sector) (add (mul open 0.634196) (mul open (sub 1 0.634196))) 17.4842) 6.92131) 13.4283)) -1)",
+  "abstract": "(mul (elem_min (rank (decay_linear (delta open W) W)) (ts_rank (decay_linear (ts_corr (indneutralize volume indclass.sector) (add (mul open C) (mul open (sub C C))) W) W) W)) C)",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_083",
+  "source": "((rank(delay(((high - low) / (sum(close, 5) / 5)), 2)) * rank(rank(volume))) / (((high - low) / (sum(close, 5) / 5)) / (vwap - close)))",
+  "tree": "(div (mul (rank (delay (div (sub high low) (div (ts_sum close 5) 5)) 2)) (rank (rank volume))) (div (div (sub high low) (div (ts_sum close 5) 5)) (sub vwap close)))",
+  "abstract": "(div (mul (rank (delay (div (sub high low) (div (ts_sum close W) C)) W)) (rank (rank volume))) (div (div (sub high low) (div (ts_sum close W) C)) (sub vwap close)))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_084",
+  "source": "SignedPower(Ts_Rank((vwap - ts_max(vwap, 15.3217)), 20.7127), delta(close, 4.96796))",
+  "tree": "(signedpower (ts_rank (sub vwap (ts_max vwap 15.3217)) 20.7127) (delta close 4.96796))",
+  "abstract": "(signedpower (ts_rank (sub vwap (ts_max vwap W)) W) (delta close W))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_085",
+  "source": "(rank(correlation(((high * 0.876703) + (close * (1 - 0.876703))), adv30, 9.61331))^rank(correlation(Ts_Rank(((high + low) / 2), 3.70596), Ts_Rank(volume, 10.1595), 7.11408)))",
+  "tree": "(pow (rank (ts_corr (add (mul high 0.876703) (mul close (sub 1 0.876703))) (ts_mean amount 30) 9.61331)) (rank (ts_corr (ts_rank (div (add high low) 2) 3.70596) (ts_rank volume 10.1595) 7.11408)))",
+  "abstract": "(pow (rank (ts_corr (add (mul high C) (mul close (sub C C))) (ts_mean amount W) W)) (rank (ts_corr (ts_rank (div (add high low) C) W) (ts_rank volume W) W)))",
+  "size": 29
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_086",
+  "source": "((Ts_Rank(correlation(close, sum(adv20, 14.7444), 6.00049), 20.4195) < rank(((open + close) - (vwap + open)))) * -1)",
+  "tree": "(mul (lt (ts_rank (ts_corr close (ts_sum (ts_mean amount 20) 14.7444) 6.00049) 20.4195) (rank (sub (add open close) (add vwap open)))) -1)",
+  "abstract": "(mul (lt (ts_rank (ts_corr close (ts_sum (ts_mean amount W) W) W) W) (rank (sub (add open close) (add vwap open)))) C)",
+  "size": 21
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_087",
+  "source": "(max(rank(decay_linear(delta(((close * 0.369701) + (vwap * (1 - 0.369701))), 1.91233), 2.65461)), Ts_Rank(decay_linear(abs(correlation(IndNeutralize(adv81, IndClass.industry), close, 13.4132)), 4.89768), 14.4535)) * -1)",
+  "tree": "(mul (elem_max (rank (decay_linear (delta (add (mul close 0.369701) (mul vwap (sub 1 0.369701))) 1.91233) 2.65461)) (ts_rank (decay_linear (abs (ts_corr (indneutralize (ts_mean amount 81) indclass.industry) close 13.4132)) 4.89768) 14.4535)) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (delta (add (mul close C) (mul vwap (sub C C))) W) W)) (ts_rank (decay_linear (abs (ts_corr (indneutralize (ts_mean amount W) indclass.industry) close W)) W) W)) C)",
+  "size": 30
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_088",
+  "source": "min(rank(decay_linear(((rank(open) + rank(low)) - (rank(high) + rank(close))), 8.06882)), Ts_Rank(decay_linear(correlation(Ts_Rank(close, 8.44728), Ts_Rank(adv60, 20.6966), 8.01266), 6.65053), 2.61957))",
+  "tree": "(elem_min (rank (decay_linear (sub (add (rank open) (rank low)) (add (rank high) (rank close))) 8.06882)) (ts_rank (decay_linear (ts_corr (ts_rank close 8.44728) (ts_rank (ts_mean amount 60) 20.6966) 8.01266) 6.65053) 2.61957))",
+  "abstract": "(elem_min (rank (decay_linear (sub (add (rank open) (rank low)) (add (rank high) (rank close))) W)) (ts_rank (decay_linear (ts_corr (ts_rank close W) (ts_rank (ts_mean amount W) W) W) W) W))",
+  "size": 29
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_089",
+  "source": "(Ts_Rank(decay_linear(correlation(((low * 0.967285) + (low * (1 - 0.967285))), adv10, 6.94279), 5.51607), 3.79744) - Ts_Rank(decay_linear(delta(IndNeutralize(vwap, IndClass.industry), 3.48158), 10.1466), 15.3012))",
+  "tree": "(sub (ts_rank (decay_linear (ts_corr (add (mul low 0.967285) (mul low (sub 1 0.967285))) (ts_mean amount 10) 6.94279) 5.51607) 3.79744) (ts_rank (decay_linear (delta (indneutralize vwap indclass.industry) 3.48158) 10.1466) 15.3012))",
+  "abstract": "(sub (ts_rank (decay_linear (ts_corr (add (mul low C) (mul low (sub C C))) (ts_mean amount W) W) W) W) (ts_rank (decay_linear (delta (indneutralize vwap indclass.industry) W) W) W))",
+  "size": 28
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_090",
+  "source": "((rank((close - ts_max(close, 4.66719)))^Ts_Rank(correlation(IndNeutralize(adv40, IndClass.subindustry), low, 5.38375), 3.21856)) * -1)",
+  "tree": "(mul (pow (rank (sub close (ts_max close 4.66719))) (ts_rank (ts_corr (indneutralize (ts_mean amount 40) indclass.subindustry) low 5.38375) 3.21856)) -1)",
+  "abstract": "(mul (pow (rank (sub close (ts_max close W))) (ts_rank (ts_corr (indneutralize (ts_mean amount W) indclass.subindustry) low W) W)) C)",
+  "size": 19
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_091",
+  "source": "((Ts_Rank(decay_linear(decay_linear(correlation(IndNeutralize(close, IndClass.industry), volume, 9.74928), 16.398), 3.83219), 4.8667) - rank(decay_linear(correlation(vwap, adv30, 4.01303), 2.6809))) * -1)",
+  "tree": "(mul (sub (ts_rank (decay_linear (decay_linear (ts_corr (indneutralize close indclass.industry) volume 9.74928) 16.398) 3.83219) 4.8667) (rank (decay_linear (ts_corr vwap (ts_mean amount 30) 4.01303) 2.6809))) -1)",
+  "abstract": "(mul (sub (ts_rank (decay_linear (decay_linear (ts_corr (indneutralize close indclass.industry) volume W) W) W) W) (rank (decay_linear (ts_corr vwap (ts_mean amount W) W) W))) C)",
+  "size": 24
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_092",
+  "source": "min(Ts_Rank(decay_linear(((((high + low) / 2) + close) < (low + open)), 14.7221), 18.8683), Ts_Rank(decay_linear(correlation(rank(low), rank(adv30), 7.58555), 6.94024), 6.80584))",
+  "tree": "(elem_min (ts_rank (decay_linear (lt (add (div (add high low) 2) close) (add low open)) 14.7221) 18.8683) (ts_rank (decay_linear (ts_corr (rank low) (rank (ts_mean amount 30)) 7.58555) 6.94024) 6.80584))",
+  "abstract": "(elem_min (ts_rank (decay_linear (lt (add (div (add high low) C) close) (add low open)) W) W) (ts_rank (decay_linear (ts_corr (rank low) (rank (ts_mean amount W)) W) W) W))",
+  "size": 28
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_093",
+  "source": "(Ts_Rank(decay_linear(correlation(IndNeutralize(vwap, IndClass.industry), adv81, 17.4193), 19.848), 7.54455) / rank(decay_linear(delta(((close * 0.524434) + (vwap * (1 - 0.524434))), 2.77377), 16.2664)))",
+  "tree": "(div (ts_rank (decay_linear (ts_corr (indneutralize vwap indclass.industry) (ts_mean amount 81) 17.4193) 19.848) 7.54455) (rank (decay_linear (delta (add (mul close 0.524434) (mul vwap (sub 1 0.524434))) 2.77377) 16.2664)))",
+  "abstract": "(div (ts_rank (decay_linear (ts_corr (indneutralize vwap indclass.industry) (ts_mean amount W) W) W) W) (rank (decay_linear (delta (add (mul close C) (mul vwap (sub C C))) W) W)))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_094",
+  "source": "((rank((vwap - ts_min(vwap, 11.5783)))^Ts_Rank(correlation(Ts_Rank(vwap, 19.6462), Ts_Rank(adv60, 4.02992), 18.0926), 2.70756)) * -1)",
+  "tree": "(mul (pow (rank (sub vwap (ts_min vwap 11.5783))) (ts_rank (ts_corr (ts_rank vwap 19.6462) (ts_rank (ts_mean amount 60) 4.02992) 18.0926) 2.70756)) -1)",
+  "abstract": "(mul (pow (rank (sub vwap (ts_min vwap W))) (ts_rank (ts_corr (ts_rank vwap W) (ts_rank (ts_mean amount W) W) W) W)) C)",
+  "size": 21
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_095",
+  "source": "(rank((open - ts_min(open, 12.4105))) < Ts_Rank((rank(correlation(sum(((high + low) / 2), 19.1351), sum(adv40, 19.1351), 12.8742))^5), 11.7584))",
+  "tree": "(lt (rank (sub open (ts_min open 12.4105))) (ts_rank (pow (rank (ts_corr (ts_sum (div (add high low) 2) 19.1351) (ts_sum (ts_mean amount 40) 19.1351) 12.8742)) 5) 11.7584))",
+  "abstract": "(lt (rank (sub open (ts_min open W))) (ts_rank (pow (rank (ts_corr (ts_sum (div (add high low) C) W) (ts_sum (ts_mean amount W) W) W)) C) W))",
+  "size": 26
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_096",
+  "source": "(max(Ts_Rank(decay_linear(correlation(rank(vwap), rank(volume), 3.83878), 4.16783), 8.38151), Ts_Rank(decay_linear(Ts_ArgMax(correlation(Ts_Rank(close, 7.45404), Ts_Rank(adv60, 4.13242), 3.65459), 12.6556), 14.0365), 13.4143)) * -1)",
+  "tree": "(mul (elem_max (ts_rank (decay_linear (ts_corr (rank vwap) (rank volume) 3.83878) 4.16783) 8.38151) (ts_rank (decay_linear (ts_argmax (ts_corr (ts_rank close 7.45404) (ts_rank (ts_mean amount 60) 4.13242) 3.65459) 12.6556) 14.0365) 13.4143)) -1)",
+  "abstract": "(mul (elem_max (ts_rank (decay_linear (ts_corr (rank vwap) (rank volume) W) W) W) (ts_rank (decay_linear (ts_argmax (ts_corr (ts_rank close W) (ts_rank (ts_mean amount W) W) W) W) W) W)) C)",
+  "size": 29
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_097",
+  "source": "((rank(decay_linear(delta(IndNeutralize(((low * 0.721001) + (vwap * (1 - 0.721001))), IndClass.industry), 3.3705), 20.4523)) - Ts_Rank(decay_linear(Ts_Rank(correlation(Ts_Rank(low, 7.87871), Ts_Rank(adv60, 17.255), 4.97547), 18.5925), 15.7152), 6.71659)) * -1)",
+  "tree": "(mul (sub (rank (decay_linear (delta (indneutralize (add (mul low 0.721001) (mul vwap (sub 1 0.721001))) indclass.industry) 3.3705) 20.4523)) (ts_rank (decay_linear (ts_rank (ts_corr (ts_rank low 7.87871) (ts_rank (ts_mean amount 60) 17.255) 4.97547) 18.5925) 15.7152) 6.71659)) -1)",
+  "abstract": "(mul (sub (rank (decay_linear (delta (indneutralize (add (mul low C) (mul vwap (sub C C))) indclass.industry) W) W)) (ts_rank (decay_linear (ts_rank (ts_corr (ts_rank low W) (ts_rank (ts_mean amount W) W) W) W) W) W)) C)",
+  "size": 35
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_098",
+  "source": "(rank(decay_linear(correlation(vwap, sum(adv5, 26.4719), 4.58418), 7.18088)) - rank(decay_linear(Ts_Rank(Ts_ArgMin(correlation(rank(open), rank(adv15), 20.8187), 8.62571), 6.95668), 8.07206)))",
+  "tree": "(sub (rank (decay_linear (ts_corr vwap (ts_sum (ts_mean amount 5) 26.4719) 4.58418) 7.18088)) (rank (decay_linear (ts_rank (ts_argmin (ts_corr (rank open) (rank (ts_mean amount 15)) 20.8187) 8.62571) 6.95668) 8.07206)))",
+  "abstract": "(sub (rank (decay_linear (ts_corr vwap (ts_sum (ts_mean amount W) W) W) W)) (rank (decay_linear (ts_rank (ts_argmin (ts_corr (rank open) (rank (ts_mean amount W)) W) W) W) W)))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_099",
+  "source": "((rank(correlation(sum(((high + low) / 2), 19.8975), sum(adv60, 19.8975), 8.8136)) < rank(correlation(low, volume, 6.28259))) * -1)",
+  "tree": "(mul (lt (rank (ts_corr (ts_sum (div (add high low) 2) 19.8975) (ts_sum (ts_mean amount 60) 19.8975) 8.8136)) (rank (ts_corr low volume 6.28259))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr (ts_sum (div (add high low) C) W) (ts_sum (ts_mean amount W) W) W)) (rank (ts_corr low volume W))) C)",
+  "size": 23
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_100",
+  "source": "(0 - (1 * (((1.5 * scale(indneutralize(indneutralize(rank(((((close - low) - (high - close)) / (high - low)) * volume)), IndClass.subindustry), IndClass.subindustry))) - scale(indneutralize((correlation(close, rank(adv20), 5) - rank(ts_argmin(close, 30))), IndClass.subindustry))) * (volume / adv20))))",
+  "tree": "(sub 0 (mul 1 (mul (sub (mul 1.5 (scale (indneutralize (indneutralize (rank (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume)) indclass.subindustry) indclass.subindustry))) (scale (indneutralize (sub (ts_corr close (rank (ts_mean amount 20)) 5) (rank (ts_argmin close 30))) indclass.subindustry))) (div volume (ts_mean amount 20)))))",
+  "abstract": "(sub C (mul C (mul (sub (mul C (scale (indneutralize (indneutralize (rank (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume)) indclass.subindustry) indclass.subindustry))) (scale (indneutralize (sub (ts_corr close (rank (ts_mean amount W)) W) (rank (ts_argmin close W))) indclass.subindustry))) (div volume (ts_mean amount W)))))",
+  "size": 47
+ },
+ {
+  "corpus": "alpha101",
+  "id": "A101_101",
+  "source": "((close - open) / ((high - low) + .001))",
+  "tree": "(div (sub close open) (add (sub high low) 0.001))",
+  "abstract": "(div (sub close open) (add (sub high low) C))",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_001",
+  "source": "(-1 * CORR( RANK(DELTA(LOG(VOLUME), 1)), RANK(((CLOSE - OPEN) / OPEN)), 6))",
+  "tree": "(mul -1 (ts_corr (rank (delta (log volume) 1)) (rank (div (sub close open) open)) 6))",
+  "abstract": "(mul C (ts_corr (rank (delta (log volume) W)) (rank (div (sub close open) open)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_002",
+  "source": "(-1 * DELTA((((CLOSE - LOW) - (HIGH - CLOSE)) / (HIGH - LOW)), 1))",
+  "tree": "(mul -1 (delta (div (sub (sub close low) (sub high close)) (sub high low)) 1))",
+  "abstract": "(mul C (delta (div (sub (sub close low) (sub high close)) (sub high low)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_003",
+  "source": "SUM( (CLOSE=DELAY(CLOSE,1)?0:CLOSE-(CLOSE>DELAY(CLOSE,1)?MIN(LOW,DELAY(CLOSE,1)):MAX(HIGH,DELAY(CLOSE,1)))),6)",
+  "tree": "(ts_sum (if (eq close (delay close 1)) 0 (sub close (if (gt close (delay close 1)) (elem_min low (delay close 1)) (elem_max high (delay close 1))))) 6)",
+  "abstract": "(ts_sum (if (eq close (delay close W)) C (sub close (if (gt close (delay close W)) (elem_min low (delay close W)) (elem_max high (delay close W))))) W)",
+  "size": 27
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_004",
+  "source": "((((SUM(CLOSE, 8) / 8) + STD(CLOSE, 8)) < (SUM(CLOSE, 2) / 2)) ? (-1 * 1) : (((SUM(CLOSE, 2) / 2) < ((SUM(CLOSE, 8) / 8) - STD(CLOSE, 8))) ? 1 : (((1 < (VOLUME / MEAN(VOLUME,20))) || ((VOLUME / MEAN(VOLUME,20)) == 1)) ? 1 : (-1 * 1))))",
+  "tree": "(if (lt (add (div (ts_sum close 8) 8) (ts_std close 8)) (div (ts_sum close 2) 2)) (mul -1 1) (if (lt (div (ts_sum close 2) 2) (sub (div (ts_sum close 8) 8) (ts_std close 8))) 1 (if (or (lt 1 (div volume (ts_mean volume 20))) (eq (div volume (ts_mean volume 20)) 1)) 1 (mul -1 1))))",
+  "abstract": "(if (lt (add (div (ts_sum close W) C) (ts_std close W)) (div (ts_sum close W) C)) (mul C C) (if (lt (div (ts_sum close W) C) (sub (div (ts_sum close W) C) (ts_std close W))) C (if (or (lt C (div volume (ts_mean volume W))) (eq (div volume (ts_mean volume W)) C)) C (mul C C))))",
+  "size": 56
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_005",
+  "source": "(-1 * TSMAX( CORR(TSRANK(VOLUME, 5), TSRANK(HIGH, 5), 5) , 3))",
+  "tree": "(mul -1 (ts_max (ts_corr (ts_rank volume 5) (ts_rank high 5) 5) 3))",
+  "abstract": "(mul C (ts_max (ts_corr (ts_rank volume W) (ts_rank high W) W) W))",
+  "size": 12
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_006",
+  "source": "(RANK(SIGN(DELTA((((OPEN * 0.85) + (HIGH * 0.15))), 4)))* -1)",
+  "tree": "(mul (rank (sign (delta (add (mul open 0.85) (mul high 0.15)) 4))) -1)",
+  "abstract": "(mul (rank (sign (delta (add (mul open C) (mul high C)) W))) C)",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_007",
+  "source": "((RANK(MAX((VWAP - CLOSE), 3)) + RANK(MIN((VWAP - CLOSE), 3))) * RANK(DELTA(VOLUME, 3)))",
+  "tree": "(mul (add (rank (ts_max (sub vwap close) 3)) (rank (ts_min (sub vwap close) 3))) (rank (delta volume 3)))",
+  "abstract": "(mul (add (rank (ts_max (sub vwap close) W)) (rank (ts_min (sub vwap close) W))) (rank (delta volume W)))",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_008",
+  "source": "RANK(DELTA((((HIGH + LOW) / 2) * 0.2) + (VWAP * 0.8), 4) * -1)",
+  "tree": "(rank (mul (delta (add (mul (div (add high low) 2) 0.2) (mul vwap 0.8)) 4) -1))",
+  "abstract": "(rank (mul (delta (add (mul (div (add high low) C) C) (mul vwap C)) W) C))",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_009",
+  "source": "SMA(((HIGH+LOW)/2-(DELAY(HIGH,1)+DELAY(LOW,1))/2)*(HIGH-LOW)/VOLUME,7,2)",
+  "tree": "(ts_sma (div (mul (sub (div (add high low) 2) (div (add (delay high 1) (delay low 1)) 2)) (sub high low)) volume) 7 2)",
+  "abstract": "(ts_sma (div (mul (sub (div (add high low) C) (div (add (delay high W) (delay low W)) C)) (sub high low)) volume) W W)",
+  "size": 24
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_010",
+  "source": "(RANK(MAX(((RET < 0) ? STD(RET, 20) : CLOSE)^2),5))",
+  "tree": "(rank (elem_max (pow (if (lt (sub (div close (delay close 1)) 1) 0) (ts_std (sub (div close (delay close 1)) 1) 20) close) 2)) 5)",
+  "abstract": "(rank (elem_max (pow (if (lt (sub (div close (delay close W)) C) C) (ts_std (sub (div close (delay close W)) C) W) close) C)) C)",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_011",
+  "source": "SUM(((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW)*VOLUME,6)",
+  "tree": "(ts_sum (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume) 6)",
+  "abstract": "(ts_sum (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume) W)",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_012",
+  "source": "(RANK((OPEN - (SUM(VWAP, 10) / 10)))) * (-1 * (RANK(ABS((CLOSE - VWAP)))))",
+  "tree": "(mul (rank (sub open (div (ts_sum vwap 10) 10))) (mul -1 (rank (abs (sub close vwap)))))",
+  "abstract": "(mul (rank (sub open (div (ts_sum vwap W) C))) (mul C (rank (abs (sub close vwap)))))",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_013",
+  "source": "(HIGH * LOW)^0.5 - VWAP",
+  "tree": "(sub (pow (mul high low) 0.5) vwap)",
+  "abstract": "(sub (pow (mul high low) C) vwap)",
+  "size": 7
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_014",
+  "source": "CLOSE-DELAY(CLOSE,5)",
+  "tree": "(sub close (delay close 5))",
+  "abstract": "(sub close (delay close W))",
+  "size": 5
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_015",
+  "source": "OPEN/DELAY(CLOSE,1)-1",
+  "tree": "(sub (div open (delay close 1)) 1)",
+  "abstract": "(sub (div open (delay close W)) C)",
+  "size": 7
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_016",
+  "source": "-1 * TSMAX( RANK(CORR(RANK(VOLUME), RANK(VWAP), 5)) , 5)",
+  "tree": "(mul -1 (ts_max (rank (ts_corr (rank volume) (rank vwap) 5)) 5))",
+  "abstract": "(mul C (ts_max (rank (ts_corr (rank volume) (rank vwap) W)) W))",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_017",
+  "source": "RANK(VWAP - MAX(VWAP, 15)) ^ DELTA(CLOSE, 5)",
+  "tree": "(pow (rank (sub vwap (ts_max vwap 15))) (delta close 5))",
+  "abstract": "(pow (rank (sub vwap (ts_max vwap W))) (delta close W))",
+  "size": 10
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_018",
+  "source": "CLOSE/DELAY(CLOSE,5)",
+  "tree": "(div close (delay close 5))",
+  "abstract": "(div close (delay close W))",
+  "size": 5
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_019",
+  "source": "(CLOSE<DELAY(CLOSE,5)?(CLOSE-DELAY(CLOSE,5))/DELAY(CLOSE,5):(CLOSE=DELAY(CLOSE,5)?0:(CLOSE-DELAY(CLOSE,5))/CLOSE))",
+  "tree": "(if (lt close (delay close 5)) (div (sub close (delay close 5)) (delay close 5)) (if (eq close (delay close 5)) 0 (div (sub close (delay close 5)) close)))",
+  "abstract": "(if (lt close (delay close W)) (div (sub close (delay close W)) (delay close W)) (if (eq close (delay close W)) C (div (sub close (delay close W)) close)))",
+  "size": 29
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_020",
+  "source": "(CLOSE-DELAY(CLOSE,6))/DELAY(CLOSE,6)*100",
+  "tree": "(mul (div (sub close (delay close 6)) (delay close 6)) 100)",
+  "abstract": "(mul (div (sub close (delay close W)) (delay close W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_021",
+  "source": "REGBETA(MEAN(CLOSE,6),SEQUENCE(6))",
+  "tree": "(ts_regbeta (ts_mean close 6) (sequence 6))",
+  "abstract": "(ts_regbeta (ts_mean close W) (sequence C))",
+  "size": 6
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_022",
+  "source": "SMEAN(((CLOSE-MEAN(CLOSE,6))/MEAN(CLOSE,6)-DELAY((CLOSE-MEAN(CLOSE,6))/MEAN(CLOSE,6),3)),12,1)",
+  "tree": "(ts_sma (sub (div (sub close (ts_mean close 6)) (ts_mean close 6)) (delay (div (sub close (ts_mean close 6)) (ts_mean close 6)) 3)) 12 1)",
+  "abstract": "(ts_sma (sub (div (sub close (ts_mean close W)) (ts_mean close W)) (delay (div (sub close (ts_mean close W)) (ts_mean close W)) W)) W W)",
+  "size": 24
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_023",
+  "source": "SMA((CLOSE>DELAY(CLOSE,1)?STD(CLOSE,20):0),20,1) / (SMA((CLOSE>DELAY(CLOSE,1)?STD(CLOSE,20):0),20,1) + SMA((CLOSE<=DELAY(CLOSE,1)?STD(CLOSE,20):0),20,1))*100",
+  "tree": "(mul (div (ts_sma (if (gt close (delay close 1)) (ts_std close 20) 0) 20 1) (add (ts_sma (if (gt close (delay close 1)) (ts_std close 20) 0) 20 1) (ts_sma (if (le close (delay close 1)) (ts_std close 20) 0) 20 1))) 100)",
+  "abstract": "(mul (div (ts_sma (if (gt close (delay close W)) (ts_std close W) C) W W) (add (ts_sma (if (gt close (delay close W)) (ts_std close W) C) W W) (ts_sma (if (le close (delay close W)) (ts_std close W) C) W W))) C)",
+  "size": 43
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_024",
+  "source": "SMA(CLOSE-DELAY(CLOSE,5),5,1)",
+  "tree": "(ts_sma (sub close (delay close 5)) 5 1)",
+  "abstract": "(ts_sma (sub close (delay close W)) W W)",
+  "size": 8
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_025",
+  "source": "((-1 * RANK((DELTA(CLOSE, 7) * (1 - RANK(DECAYLINEAR((VOLUME / MEAN(VOLUME,20)), 9)))))) * (1 + RANK(SUM(RET, 250))))",
+  "tree": "(mul (mul -1 (rank (mul (delta close 7) (sub 1 (rank (decay_linear (div volume (ts_mean volume 20)) 9)))))) (add 1 (rank (ts_sum (sub (div close (delay close 1)) 1) 250))))",
+  "abstract": "(mul (mul C (rank (mul (delta close W) (sub C (rank (decay_linear (div volume (ts_mean volume W)) W)))))) (add C (rank (ts_sum (sub (div close (delay close W)) C) W))))",
+  "size": 30
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_026",
+  "source": "(MEAN(CLOSE, 7) - CLOSE) + CORR(VWAP, DELAY(CLOSE, 5), 230)",
+  "tree": "(add (sub (ts_mean close 7) close) (ts_corr vwap (delay close 5) 230))",
+  "abstract": "(add (sub (ts_mean close W) close) (ts_corr vwap (delay close W) W))",
+  "size": 12
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_027",
+  "source": "WMA( (CLOSE - DELAY(CLOSE, 3)) / DELAY(CLOSE, 3) * 100 + (CLOSE - DELAY(CLOSE, 6)) / DELAY(CLOSE, 6) * 100 , 12)",
+  "tree": "(ts_wma (add (mul (div (sub close (delay close 3)) (delay close 3)) 100) (mul (div (sub close (delay close 6)) (delay close 6)) 100)) 12)",
+  "abstract": "(ts_wma (add (mul (div (sub close (delay close W)) (delay close W)) C) (mul (div (sub close (delay close W)) (delay close W)) C)) W)",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_028",
+  "source": "3 * SMA((CLOSE - TSMIN(LOW, 9)) / (TSMAX(HIGH, 9) - TSMIN(LOW, 9)) * 100, 3, 1) - 2 * SMA(SMA((CLOSE - TSMIN(LOW, 9)) / (MAX(HIGH, 9) - TSMAX(LOW, 9)) * 100, 3, 1), 3, 1)",
+  "tree": "(sub (mul 3 (ts_sma (mul (div (sub close (ts_min low 9)) (sub (ts_max high 9) (ts_min low 9))) 100) 3 1)) (mul 2 (ts_sma (ts_sma (mul (div (sub close (ts_min low 9)) (sub (ts_max high 9) (ts_max low 9))) 100) 3 1) 3 1)))",
+  "abstract": "(sub (mul C (ts_sma (mul (div (sub close (ts_min low W)) (sub (ts_max high W) (ts_min low W))) C) W W)) (mul C (ts_sma (ts_sma (mul (div (sub close (ts_min low W)) (sub (ts_max high W) (ts_max low W))) C) W W) W W)))",
+  "size": 44
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_029",
+  "source": "(CLOSE-DELAY(CLOSE,6))/DELAY(CLOSE,6)*VOLUME",
+  "tree": "(mul (div (sub close (delay close 6)) (delay close 6)) volume)",
+  "abstract": "(mul (div (sub close (delay close W)) (delay close W)) volume)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_030",
+  "source": "WMA((REGRESI(CLOSE/DELAY(CLOSE,1)-1,MKT,SMB,HML， 60))^2,20)",
+  "tree": "(ts_wma (pow (ts_regresi (sub (div close (delay close 1)) 1) mkt smb hml 60) 2) 20)",
+  "abstract": "(ts_wma (pow (ts_regresi (sub (div close (delay close W)) C) mkt smb hml W) C) W)",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_031",
+  "source": "(CLOSE-MEAN(CLOSE,12))/MEAN(CLOSE,12)*100",
+  "tree": "(mul (div (sub close (ts_mean close 12)) (ts_mean close 12)) 100)",
+  "abstract": "(mul (div (sub close (ts_mean close W)) (ts_mean close W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_032",
+  "source": "(-1 * SUM(RANK(CORR(RANK(HIGH), RANK(VOLUME), 3)), 3))",
+  "tree": "(mul -1 (ts_sum (rank (ts_corr (rank high) (rank volume) 3)) 3))",
+  "abstract": "(mul C (ts_sum (rank (ts_corr (rank high) (rank volume) W)) W))",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_033",
+  "source": "( ((-1 * TSMIN(LOW, 5)) + DELAY(TSMIN(LOW, 5), 5)) * RANK(((SUM(RET, 240) - SUM(RET, 20)) / 220)) ) * TSRANK(VOLUME, 5)",
+  "tree": "(mul (mul (add (mul -1 (ts_min low 5)) (delay (ts_min low 5) 5)) (rank (div (sub (ts_sum (sub (div close (delay close 1)) 1) 240) (ts_sum (sub (div close (delay close 1)) 1) 20)) 220))) (ts_rank volume 5))",
+  "abstract": "(mul (mul (add (mul C (ts_min low W)) (delay (ts_min low W) W)) (rank (div (sub (ts_sum (sub (div close (delay close W)) C) W) (ts_sum (sub (div close (delay close W)) C) W)) C))) (ts_rank volume W))",
+  "size": 38
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_034",
+  "source": "MEAN(CLOSE,12)/CLOSE",
+  "tree": "(div (ts_mean close 12) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_035",
+  "source": "MIN( RANK(DECAYLINEAR(DELTA(OPEN, 1), 15)), RANK(DECAYLINEAR(CORR((VOLUME), ((OPEN * 0.65) + (OPEN * 0.35)), 17), 7)) ) * -1",
+  "tree": "(mul (elem_min (rank (decay_linear (delta open 1) 15)) (rank (decay_linear (ts_corr volume (add (mul open 0.65) (mul open 0.35)) 17) 7))) -1)",
+  "abstract": "(mul (elem_min (rank (decay_linear (delta open W) W)) (rank (decay_linear (ts_corr volume (add (mul open C) (mul open C)) W) W))) C)",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_036",
+  "source": "RANK(SUM(CORR(RANK(VOLUME), RANK(VWAP)), 6), 2)",
+  "tree": "(rank (ts_sum (ts_corr (rank volume) (rank vwap)) 6) 2)",
+  "abstract": "(rank (ts_sum (ts_corr (rank volume) (rank vwap)) W) C)",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_037",
+  "source": "-1 * RANK( (SUM(OPEN, 5) * SUM(RET, 5)) - DELAY((SUM(OPEN, 5) * SUM(RET, 5)), 10) )",
+  "tree": "(mul -1 (rank (sub (mul (ts_sum open 5) (ts_sum (sub (div close (delay close 1)) 1) 5)) (delay (mul (ts_sum open 5) (ts_sum (sub (div close (delay close 1)) 1) 5)) 10))))",
+  "abstract": "(mul C (rank (sub (mul (ts_sum open W) (ts_sum (sub (div close (delay close W)) C) W)) (delay (mul (ts_sum open W) (ts_sum (sub (div close (delay close W)) C) W)) W))))",
+  "size": 32
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_038",
+  "source": "(MEAN(HIGH, 20) < HIGH) ? (-1 * DELTA(HIGH, 2)) : 0",
+  "tree": "(if (lt (ts_mean high 20) high) (mul -1 (delta high 2)) 0)",
+  "abstract": "(if (lt (ts_mean high W) high) (mul C (delta high W)) C)",
+  "size": 12
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_039",
+  "source": "( RANK(DECAYLINEAR(DELTA((CLOSE), 2), 8)) - RANK(DECAYLINEAR(CORR(((VWAP * 0.3) + (OPEN * 0.7)), SUM(MEAN(VOLUME, 180), 37), 14), 12)) ) * -1",
+  "tree": "(mul (sub (rank (decay_linear (delta close 2) 8)) (rank (decay_linear (ts_corr (add (mul vwap 0.3) (mul open 0.7)) (ts_sum (ts_mean volume 180) 37) 14) 12))) -1)",
+  "abstract": "(mul (sub (rank (decay_linear (delta close W) W)) (rank (decay_linear (ts_corr (add (mul vwap C) (mul open C)) (ts_sum (ts_mean volume W) W) W) W))) C)",
+  "size": 26
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_040",
+  "source": "SUM( (CLOSE > DELAY(CLOSE, 1) ? VOLUME : 0), 26 ) / SUM( (CLOSE <= DELAY(CLOSE, 1) ? VOLUME : 0), 26 ) * 100",
+  "tree": "(mul (div (ts_sum (if (gt close (delay close 1)) volume 0) 26) (ts_sum (if (le close (delay close 1)) volume 0) 26)) 100)",
+  "abstract": "(mul (div (ts_sum (if (gt close (delay close W)) volume C) W) (ts_sum (if (le close (delay close W)) volume C) W)) C)",
+  "size": 23
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_041",
+  "source": "RANK( MAX(DELTA(VWAP, 3), 5) ) * -1",
+  "tree": "(mul (rank (ts_max (delta vwap 3) 5)) -1)",
+  "abstract": "(mul (rank (ts_max (delta vwap W) W)) C)",
+  "size": 8
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_042",
+  "source": "-1 * RANK(STD(HIGH, 10)) * CORR(HIGH, VOLUME, 10)",
+  "tree": "(mul (mul -1 (rank (ts_std high 10))) (ts_corr high volume 10))",
+  "abstract": "(mul (mul C (rank (ts_std high W))) (ts_corr high volume W))",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_043",
+  "source": "SUM( (CLOSE > DELAY(CLOSE, 1) ? VOLUME : (CLOSE < DELAY(CLOSE, 1) ? -VOLUME : 0)) , 6)",
+  "tree": "(ts_sum (if (gt close (delay close 1)) volume (if (lt close (delay close 1)) (neg volume) 0)) 6)",
+  "abstract": "(ts_sum (if (gt close (delay close W)) volume (if (lt close (delay close W)) (neg volume) C)) W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_044",
+  "source": "(TSRANK(DECAYLINEAR(CORR(((LOW )), MEAN(VOLUME,10), 7), 6),4) + TSRANK(DECAYLINEAR(DELTA((VWAP),3), 10), 15))",
+  "tree": "(add (ts_rank (decay_linear (ts_corr low (ts_mean volume 10) 7) 6) 4) (ts_rank (decay_linear (delta vwap 3) 10) 15))",
+  "abstract": "(add (ts_rank (decay_linear (ts_corr low (ts_mean volume W) W) W) W) (ts_rank (decay_linear (delta vwap W) W) W))",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_045",
+  "source": "RANK( DELTA((CLOSE * 0.6 + OPEN * 0.4), 1) ) * RANK( CORR(VWAP, MEAN(VOLUME, 150), 15) )",
+  "tree": "(mul (rank (delta (add (mul close 0.6) (mul open 0.4)) 1)) (rank (ts_corr vwap (ts_mean volume 150) 15)))",
+  "abstract": "(mul (rank (delta (add (mul close C) (mul open C)) W)) (rank (ts_corr vwap (ts_mean volume W) W)))",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_046",
+  "source": "(MEAN(CLOSE,3)+MEAN(CLOSE,6)+MEAN(CLOSE,12)+MEAN(CLOSE,24))/(4*CLOSE)",
+  "tree": "(div (add (add (add (ts_mean close 3) (ts_mean close 6)) (ts_mean close 12)) (ts_mean close 24)) (mul 4 close))",
+  "abstract": "(div (add (add (add (ts_mean close W) (ts_mean close W)) (ts_mean close W)) (ts_mean close W)) (mul C close))",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_047",
+  "source": "SMA( (TSMAX(HIGH, 6) - CLOSE) / (TSMAX(HIGH, 6) - TSMIN(LOW, 6)) * 100 , 9, 1)",
+  "tree": "(ts_sma (mul (div (sub (ts_max high 6) close) (sub (ts_max high 6) (ts_min low 6))) 100) 9 1)",
+  "abstract": "(ts_sma (mul (div (sub (ts_max high W) close) (sub (ts_max high W) (ts_min low W))) C) W W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_048",
+  "source": "-1 * ( ( RANK( ( SIGN((CLOSE - DELAY(CLOSE, 1))) + SIGN((DELAY(CLOSE, 1) - DELAY(CLOSE, 2))) + SIGN((DELAY(CLOSE, 2) - DELAY(CLOSE, 3))) ) ) ) * SUM(VOLUME, 5) ) / SUM(VOLUME, 20)",
+  "tree": "(div (mul -1 (mul (rank (add (add (sign (sub close (delay close 1))) (sign (sub (delay close 1) (delay close 2)))) (sign (sub (delay close 2) (delay close 3))))) (ts_sum volume 5))) (ts_sum volume 20))",
+  "abstract": "(div (mul C (mul (rank (add (add (sign (sub close (delay close W))) (sign (sub (delay close W) (delay close W)))) (sign (sub (delay close W) (delay close W))))) (ts_sum volume W))) (ts_sum volume W))",
+  "size": 35
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_050",
+  "source": "SUM(((HIGH+LOW)<=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12)/(SUM(((HIGH+LOW)<=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12)+SUM(((HIGH+LOW)>=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12))-SUM(((HIGH+LOW)>=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12)/(SUM(((HIGH+LOW)>=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12)+SUM(((HIGH+LOW)<=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12))",
+  "tree": "(sub (div (ts_sum (if (le (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12) (add (ts_sum (if (le (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12) (ts_sum (if (ge (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12))) (div (ts_sum (if (ge (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12) (add (ts_sum (if (ge (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12) (ts_sum (if (le (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12))))",
+  "abstract": "(sub (div (ts_sum (if (le (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W) (add (ts_sum (if (le (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W) (ts_sum (if (ge (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W))) (div (ts_sum (if (ge (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W) (add (ts_sum (if (ge (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W) (ts_sum (if (le (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W))))",
+  "size": 173
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_051",
+  "source": "SUM(((HIGH+LOW)<=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12) / (SUM(((HIGH+LOW)<=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12)+SUM(((HIGH+LOW)>=(DELAY(HIGH,1)+DELAY(LOW,1))?0:MAX(ABS(HIGH-DELAY(HIGH,1)),ABS(LOW-DELAY(LOW,1)))),12))",
+  "tree": "(div (ts_sum (if (le (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12) (add (ts_sum (if (le (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12) (ts_sum (if (ge (add high low) (add (delay high 1) (delay low 1))) 0 (elem_max (abs (sub high (delay high 1))) (abs (sub low (delay low 1))))) 12)))",
+  "abstract": "(div (ts_sum (if (le (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W) (add (ts_sum (if (le (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W) (ts_sum (if (ge (add high low) (add (delay high W) (delay low W))) C (elem_max (abs (sub high (delay high W))) (abs (sub low (delay low W))))) W)))",
+  "size": 86
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_052",
+  "source": "SUM( MAX(0, HIGH - DELAY((HIGH + LOW + CLOSE) / 3, 1)), 26 ) / SUM( MAX(0, DELAY((HIGH + LOW + CLOSE) / 3, 1) - LOW), 26 ) * 100",
+  "tree": "(mul (div (ts_sum (elem_max 0 (sub high (delay (div (add (add high low) close) 3) 1))) 26) (ts_sum (elem_max 0 (sub (delay (div (add (add high low) close) 3) 1) low)) 26)) 100)",
+  "abstract": "(mul (div (ts_sum (elem_max C (sub high (delay (div (add (add high low) close) C) W))) W) (ts_sum (elem_max C (sub (delay (div (add (add high low) close) C) W) low)) W)) C)",
+  "size": 33
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_053",
+  "source": "COUNT(CLOSE > DELAY(CLOSE, 1), 12) / 12 * 100",
+  "tree": "(mul (div (ts_count (gt close (delay close 1)) 12) 12) 100)",
+  "abstract": "(mul (div (ts_count (gt close (delay close W)) W) C) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_054",
+  "source": "-1 * RANK( STD(ABS(CLOSE - OPEN) + (CLOSE - OPEN)) + CORR(CLOSE, OPEN,10) )",
+  "tree": "(mul -1 (rank (add (ts_std (add (abs (sub close open)) (sub close open))) (ts_corr close open 10))))",
+  "abstract": "(mul C (rank (add (ts_std (add (abs (sub close open)) (sub close open))) (ts_corr close open W))))",
+  "size": 17
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_055",
+  "source": "SUM( 16 * ( CLOSE - DELAY(CLOSE, 1) + (CLOSE - OPEN) / 2 + DELAY(CLOSE, 1) - DELAY(OPEN, 1) ) / ( (ABS(HIGH - DELAY(CLOSE, 1)) > ABS(LOW - DELAY(CLOSE, 1)) & ABS(HIGH - DELAY(CLOSE, 1)) > ABS(HIGH - DELAY(LOW, 1)) ? ABS(HIGH - DELAY(CLOSE, 1)) + ABS(LOW - DELAY(CLOSE, 1)) / 2 + ABS(DELAY(CLOSE, 1) - DELAY(OPEN, 1)) / 4 : (ABS(LOW - DELAY(CLOSE, 1)) > ABS(HIGH - DELAY(LOW, 1)) & ABS(LOW - DELAY(CLOSE, 1)) > ABS(HIGH - DELAY(CLOSE, 1)) ? ABS(LOW - DELAY(CLOSE, 1)) + ABS(HIGH - DELAY(CLOSE, 1)) / 2 + ABS(DELAY(CLOSE, 1) - DELAY(OPEN, 1)) / 4 : ABS(HIGH - DELAY(LOW, 1)) + ABS(DELAY(CLOSE, 1) - DELAY(OPEN, 1)) / 4)) ) * MAX(ABS(HIGH - DELAY(CLOSE, 1)), ABS(LOW - DELAY(CLOSE, 1))) , 20)",
+  "tree": "(ts_sum (mul (div (mul 16 (sub (add (add (sub close (delay close 1)) (div (sub close open) 2)) (delay close 1)) (delay open 1))) (if (and (gt (abs (sub high (delay close 1))) (abs (sub low (delay close 1)))) (gt (abs (sub high (delay close 1))) (abs (sub high (delay low 1))))) (add (add (abs (sub high (delay close 1))) (div (abs (sub low (delay close 1))) 2)) (div (abs (sub (delay close 1) (delay open 1))) 4)) (if (and (gt (abs (sub low (delay close 1))) (abs (sub high (delay low 1)))) (gt (abs (sub low (delay close 1))) (abs (sub high (delay close 1))))) (add (add (abs (sub low (delay close 1))) (div (abs (sub high (delay close 1))) 2)) (div (abs (sub (delay close 1) (delay open 1))) 4)) (add (abs (sub high (delay low 1))) (div (abs (sub (delay close 1) (delay open 1))) 4))))) (elem_max (abs (sub high (delay close 1))) (abs (sub low (delay close 1))))) 20)",
+  "abstract": "(ts_sum (mul (div (mul C (sub (add (add (sub close (delay close W)) (div (sub close open) C)) (delay close W)) (delay open W))) (if (and (gt (abs (sub high (delay close W))) (abs (sub low (delay close W)))) (gt (abs (sub high (delay close W))) (abs (sub high (delay low W))))) (add (add (abs (sub high (delay close W))) (div (abs (sub low (delay close W))) C)) (div (abs (sub (delay close W) (delay open W))) C)) (if (and (gt (abs (sub low (delay close W))) (abs (sub high (delay low W)))) (gt (abs (sub low (delay close W))) (abs (sub high (delay close W))))) (add (add (abs (sub low (delay close W))) (div (abs (sub high (delay close W))) C)) (div (abs (sub (delay close W) (delay open W))) C)) (add (abs (sub high (delay low W))) (div (abs (sub (delay close W) (delay open W))) C))))) (elem_max (abs (sub high (delay close W))) (abs (sub low (delay close W))))) W)",
+  "size": 163
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_056",
+  "source": "RANK(OPEN - TSMIN(OPEN, 12)) < RANK((RANK(CORR(SUM(((HIGH + LOW) / 2), 19), SUM(MEAN(VOLUME, 40), 19), 13)) ^ 5))",
+  "tree": "(lt (rank (sub open (ts_min open 12))) (rank (pow (rank (ts_corr (ts_sum (div (add high low) 2) 19) (ts_sum (ts_mean volume 40) 19) 13)) 5)))",
+  "abstract": "(lt (rank (sub open (ts_min open W))) (rank (pow (rank (ts_corr (ts_sum (div (add high low) C) W) (ts_sum (ts_mean volume W) W) W)) C)))",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_057",
+  "source": "SMA((CLOSE-TSMIN(LOW,9))/(TSMAX(HIGH,9)-TSMIN(LOW,9))*100,3,1)",
+  "tree": "(ts_sma (mul (div (sub close (ts_min low 9)) (sub (ts_max high 9) (ts_min low 9))) 100) 3 1)",
+  "abstract": "(ts_sma (mul (div (sub close (ts_min low W)) (sub (ts_max high W) (ts_min low W))) C) W W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_058",
+  "source": "COUNT(CLOSE>DELAY(CLOSE,1),20)/20*100",
+  "tree": "(mul (div (ts_count (gt close (delay close 1)) 20) 20) 100)",
+  "abstract": "(mul (div (ts_count (gt close (delay close W)) W) C) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_059",
+  "source": "SUM( (CLOSE = DELAY(CLOSE, 1) ? 0 : CLOSE - (CLOSE > DELAY(CLOSE, 1) ? MIN(LOW, DELAY(CLOSE, 1)) : MAX(HIGH, DELAY(CLOSE, 1)))) , 20)",
+  "tree": "(ts_sum (if (eq close (delay close 1)) 0 (sub close (if (gt close (delay close 1)) (elem_min low (delay close 1)) (elem_max high (delay close 1))))) 20)",
+  "abstract": "(ts_sum (if (eq close (delay close W)) C (sub close (if (gt close (delay close W)) (elem_min low (delay close W)) (elem_max high (delay close W))))) W)",
+  "size": 27
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_060",
+  "source": "SUM( ((CLOSE - LOW) - (HIGH - CLOSE)) / (HIGH - LOW) * VOLUME , 20)",
+  "tree": "(ts_sum (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume) 20)",
+  "abstract": "(ts_sum (mul (div (sub (sub close low) (sub high close)) (sub high low)) volume) W)",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_061",
+  "source": "MAX(RANK(DECAYLINEAR(DELTA(VWAP, 1), 12)), RANK(DECAYLINEAR(RANK(CORR((LOW), MEAN(VOLUME, 80), 8)), 17))) * -1",
+  "tree": "(mul (elem_max (rank (decay_linear (delta vwap 1) 12)) (rank (decay_linear (rank (ts_corr low (ts_mean volume 80) 8)) 17))) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (delta vwap W) W)) (rank (decay_linear (rank (ts_corr low (ts_mean volume W) W)) W))) C)",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_062",
+  "source": "(-1 * CORR(HIGH, RANK(VOLUME), 5))",
+  "tree": "(mul -1 (ts_corr high (rank volume) 5))",
+  "abstract": "(mul C (ts_corr high (rank volume) W))",
+  "size": 7
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_063",
+  "source": "SMA( MAX(CLOSE - DELAY(CLOSE, 1), 0), 6, 1 ) / SMA( ABS(CLOSE - DELAY(CLOSE, 1)), 6, 1 ) * 100",
+  "tree": "(mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 6 1) (ts_sma (abs (sub close (delay close 1))) 6 1)) 100)",
+  "abstract": "(mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C)",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_064",
+  "source": "MAX( RANK(DECAYLINEAR(CORR(RANK(VWAP), RANK(VOLUME), 4), 4)), RANK(DECAYLINEAR(MAX(CORR(RANK(CLOSE), RANK(MEAN(VOLUME, 60)), 4), 13), 14))) * -1",
+  "tree": "(mul (elem_max (rank (decay_linear (ts_corr (rank vwap) (rank volume) 4) 4)) (rank (decay_linear (ts_max (ts_corr (rank close) (rank (ts_mean volume 60)) 4) 13) 14))) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (ts_corr (rank vwap) (rank volume) W) W)) (rank (decay_linear (ts_max (ts_corr (rank close) (rank (ts_mean volume W)) W) W) W))) C)",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_065",
+  "source": "MEAN(CLOSE,6)/CLOSE",
+  "tree": "(div (ts_mean close 6) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_066",
+  "source": "(CLOSE-MEAN(CLOSE,6))/MEAN(CLOSE,6)*100",
+  "tree": "(mul (div (sub close (ts_mean close 6)) (ts_mean close 6)) 100)",
+  "abstract": "(mul (div (sub close (ts_mean close W)) (ts_mean close W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_067",
+  "source": "SMA(MAX(CLOSE-DELAY(CLOSE,1),0),24,1)/SMA(ABS(CLOSE-DELAY(CLOSE,1)),24,1)*100",
+  "tree": "(mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 24 1) (ts_sma (abs (sub close (delay close 1))) 24 1)) 100)",
+  "abstract": "(mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C)",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_068",
+  "source": "SMA( ((HIGH + LOW) / 2 - (DELAY(HIGH, 1) + DELAY(LOW, 1)) / 2) * (HIGH - LOW) / VOLUME , 15, 2)",
+  "tree": "(ts_sma (div (mul (sub (div (add high low) 2) (div (add (delay high 1) (delay low 1)) 2)) (sub high low)) volume) 15 2)",
+  "abstract": "(ts_sma (div (mul (sub (div (add high low) C) (div (add (delay high W) (delay low W)) C)) (sub high low)) volume) W W)",
+  "size": 24
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_069",
+  "source": "(SUM(DTM,20)>SUM(DBM,20)? (SUM(DTM,20)-SUM(DBM,20))/SUM(DTM,20): (SUM(DTM,20)=SUM(DBM,20)?0: (SUM(DTM,20)-SUM(DBM,20))/SUM(DBM,20)))",
+  "tree": "(if (gt (ts_sum (if (le open (delay open 1)) 0 (elem_max (sub high open) (sub open (delay open 1)))) 20) (ts_sum (if (ge open (delay open 1)) 0 (elem_max (sub open low) (sub open (delay open 1)))) 20)) (div (sub (ts_sum (if (le open (delay open 1)) 0 (elem_max (sub high open) (sub open (delay open 1)))) 20) (ts_sum (if (ge open (delay open 1)) 0 (elem_max (sub open low) (sub open (delay open 1)))) 20)) (ts_sum (if (le open (delay open 1)) 0 (elem_max (sub high open) (sub open (delay open 1)))) 20)) (if (eq (ts_sum (if (le open (delay open 1)) 0 (elem_max (sub high open) (sub open (delay open 1)))) 20) (ts_sum (if (ge open (delay open 1)) 0 (elem_max (sub open low) (sub open (delay open 1)))) 20)) 0 (div (sub (ts_sum (if (le open (delay open 1)) 0 (elem_max (sub high open) (sub open (delay open 1)))) 20) (ts_sum (if (ge open (delay open 1)) 0 (elem_max (sub open low) (sub open (delay open 1)))) 20)) (ts_sum (if (ge open (delay open 1)) 0 (elem_max (sub open low) (sub open (delay open 1)))) 20))))",
+  "abstract": "(if (gt (ts_sum (if (le open (delay open W)) C (elem_max (sub high open) (sub open (delay open W)))) W) (ts_sum (if (ge open (delay open W)) C (elem_max (sub open low) (sub open (delay open W)))) W)) (div (sub (ts_sum (if (le open (delay open W)) C (elem_max (sub high open) (sub open (delay open W)))) W) (ts_sum (if (ge open (delay open W)) C (elem_max (sub open low) (sub open (delay open W)))) W)) (ts_sum (if (le open (delay open W)) C (elem_max (sub high open) (sub open (delay open W)))) W)) (if (eq (ts_sum (if (le open (delay open W)) C (elem_max (sub high open) (sub open (delay open W)))) W) (ts_sum (if (ge open (delay open W)) C (elem_max (sub open low) (sub open (delay open W)))) W)) C (div (sub (ts_sum (if (le open (delay open W)) C (elem_max (sub high open) (sub open (delay open W)))) W) (ts_sum (if (ge open (delay open W)) C (elem_max (sub open low) (sub open (delay open W)))) W)) (ts_sum (if (ge open (delay open W)) C (elem_max (sub open low) (sub open (delay open W)))) W))))",
+  "size": 189
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_070",
+  "source": "STD(AMOUNT,6)",
+  "tree": "(ts_std amount 6)",
+  "abstract": "(ts_std amount W)",
+  "size": 3
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_071",
+  "source": "(CLOSE-MEAN(CLOSE,24))/MEAN(CLOSE,24)*100",
+  "tree": "(mul (div (sub close (ts_mean close 24)) (ts_mean close 24)) 100)",
+  "abstract": "(mul (div (sub close (ts_mean close W)) (ts_mean close W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_072",
+  "source": "SMA((TSMAX(HIGH,6)-CLOSE)/(TSMAX(HIGH,6)-TSMIN(LOW,6))*100,15,1)",
+  "tree": "(ts_sma (mul (div (sub (ts_max high 6) close) (sub (ts_max high 6) (ts_min low 6))) 100) 15 1)",
+  "abstract": "(ts_sma (mul (div (sub (ts_max high W) close) (sub (ts_max high W) (ts_min low W))) C) W W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_073",
+  "source": "-1 * TSRANK(DECAYLINEAR(DECAYLINEAR(CORR((CLOSE), VOLUME, 10), 16), 4), 5) - RANK(DECAYLINEAR(CORR(VWAP, MEAN(VOLUME, 30), 4), 3))",
+  "tree": "(sub (mul -1 (ts_rank (decay_linear (decay_linear (ts_corr close volume 10) 16) 4) 5)) (rank (decay_linear (ts_corr vwap (ts_mean volume 30) 4) 3)))",
+  "abstract": "(sub (mul C (ts_rank (decay_linear (decay_linear (ts_corr close volume W) W) W) W)) (rank (decay_linear (ts_corr vwap (ts_mean volume W) W) W)))",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_074",
+  "source": "RANK( CORR(SUM(((LOW * 0.35) + (VWAP * 0.65)), 20), SUM(MEAN(VOLUME, 40), 20), 7) )  + RANK(CORR(RANK(VWAP), RANK(VOLUME), 6))",
+  "tree": "(add (rank (ts_corr (ts_sum (add (mul low 0.35) (mul vwap 0.65)) 20) (ts_sum (ts_mean volume 40) 20) 7)) (rank (ts_corr (rank vwap) (rank volume) 6)))",
+  "abstract": "(add (rank (ts_corr (ts_sum (add (mul low C) (mul vwap C)) W) (ts_sum (ts_mean volume W) W) W)) (rank (ts_corr (rank vwap) (rank volume) W)))",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_075",
+  "source": "COUNT(CLOSE > OPEN & BANCHMARKINDEXCLOSE < BANCHMARKINDEXOPEN, 50) / COUNT(BANCHMARKINDEXCLOSE < BANCHMARKINDEXOPEN, 50)",
+  "tree": "(div (ts_count (and (gt close open) (lt bm_close bm_open)) 50) (ts_count (lt bm_close bm_open) 50))",
+  "abstract": "(div (ts_count (and (gt close open) (lt bm_close bm_open)) W) (ts_count (lt bm_close bm_open) W))",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_076",
+  "source": "STD(ABS((CLOSE / DELAY(CLOSE, 1) - 1)) / VOLUME, 20) / MEAN(ABS((CLOSE / DELAY(CLOSE, 1) - 1)) / VOLUME, 20)",
+  "tree": "(div (ts_std (div (abs (sub (div close (delay close 1)) 1)) volume) 20) (ts_mean (div (abs (sub (div close (delay close 1)) 1)) volume) 20))",
+  "abstract": "(div (ts_std (div (abs (sub (div close (delay close W)) C)) volume) W) (ts_mean (div (abs (sub (div close (delay close W)) C)) volume) W))",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_077",
+  "source": "MIN( RANK(DECAYLINEAR(((((HIGH + LOW) / 2) + HIGH) - (VWAP + HIGH)), 20)), RANK(DECAYLINEAR(CORR(((HIGH + LOW) / 2), MEAN(VOLUME, 40), 3), 6)))",
+  "tree": "(elem_min (rank (decay_linear (sub (add (div (add high low) 2) high) (add vwap high)) 20)) (rank (decay_linear (ts_corr (div (add high low) 2) (ts_mean volume 40) 3) 6)))",
+  "abstract": "(elem_min (rank (decay_linear (sub (add (div (add high low) C) high) (add vwap high)) W)) (rank (decay_linear (ts_corr (div (add high low) C) (ts_mean volume W) W) W)))",
+  "size": 28
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_078",
+  "source": "((HIGH + LOW + CLOSE) / 3 - MA((HIGH + LOW + CLOSE) / 3, 12)) / (0.015 * MEAN(ABS(CLOSE - MEAN((HIGH + LOW + CLOSE) / 3, 12)), 12))",
+  "tree": "(div (sub (div (add (add high low) close) 3) (ts_mean (div (add (add high low) close) 3) 12)) (mul 0.015 (ts_mean (abs (sub close (ts_mean (div (add (add high low) close) 3) 12))) 12)))",
+  "abstract": "(div (sub (div (add (add high low) close) C) (ts_mean (div (add (add high low) close) C) W)) (mul C (ts_mean (abs (sub close (ts_mean (div (add (add high low) close) C) W))) W)))",
+  "size": 34
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_079",
+  "source": "SMA(MAX(CLOSE - DELAY(CLOSE, 1), 0), 12, 1) / SMA(ABS(CLOSE - DELAY(CLOSE, 1)), 12, 1) * 100",
+  "tree": "(mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 12 1) (ts_sma (abs (sub close (delay close 1))) 12 1)) 100)",
+  "abstract": "(mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C)",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_080",
+  "source": "(VOLUME-DELAY(VOLUME,5))/DELAY(VOLUME,5)*100",
+  "tree": "(mul (div (sub volume (delay volume 5)) (delay volume 5)) 100)",
+  "abstract": "(mul (div (sub volume (delay volume W)) (delay volume W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_081",
+  "source": "SMA(VOLUME,21,2)",
+  "tree": "(ts_sma volume 21 2)",
+  "abstract": "(ts_sma volume W W)",
+  "size": 4
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_082",
+  "source": "SMA((TSMAX(HIGH,6)-CLOSE)/(TSMAX(HIGH,6)-TSMIN(LOW,6))*100,20,1)",
+  "tree": "(ts_sma (mul (div (sub (ts_max high 6) close) (sub (ts_max high 6) (ts_min low 6))) 100) 20 1)",
+  "abstract": "(ts_sma (mul (div (sub (ts_max high W) close) (sub (ts_max high W) (ts_min low W))) C) W W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_083",
+  "source": "(-1 * RANK(COVIANCE(RANK(HIGH), RANK(VOLUME), 5)))",
+  "tree": "(mul -1 (rank (ts_cov (rank high) (rank volume) 5)))",
+  "abstract": "(mul C (rank (ts_cov (rank high) (rank volume) W)))",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_084",
+  "source": "SUM((CLOSE>DELAY(CLOSE,1)?VOLUME:(CLOSE<DELAY(CLOSE,1)?-VOLUME:0)),20)",
+  "tree": "(ts_sum (if (gt close (delay close 1)) volume (if (lt close (delay close 1)) (neg volume) 0)) 20)",
+  "abstract": "(ts_sum (if (gt close (delay close W)) volume (if (lt close (delay close W)) (neg volume) C)) W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_085",
+  "source": "TSRANK((VOLUME / MEAN(VOLUME, 20)), 20) * TSRANK((-1 * DELTA(CLOSE, 7)), 8)",
+  "tree": "(mul (ts_rank (div volume (ts_mean volume 20)) 20) (ts_rank (mul -1 (delta close 7)) 8))",
+  "abstract": "(mul (ts_rank (div volume (ts_mean volume W)) W) (ts_rank (mul C (delta close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_087",
+  "source": "(RANK(DECAYLINEAR(DELTA(VWAP, 4), 7)) + TSRANK(DECAYLINEAR(((((LOW * 0.9) + (LOW * 0.1)) - VWAP) / (OPEN - ((HIGH + LOW) / 2))), 11), 7)) * -1",
+  "tree": "(mul (add (rank (decay_linear (delta vwap 4) 7)) (ts_rank (decay_linear (div (sub (add (mul low 0.9) (mul low 0.1)) vwap) (sub open (div (add high low) 2))) 11) 7)) -1)",
+  "abstract": "(mul (add (rank (decay_linear (delta vwap W) W)) (ts_rank (decay_linear (div (sub (add (mul low C) (mul low C)) vwap) (sub open (div (add high low) C))) W) W)) C)",
+  "size": 30
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_088",
+  "source": "(CLOSE-DELAY(CLOSE,20))/DELAY(CLOSE,20)*100",
+  "tree": "(mul (div (sub close (delay close 20)) (delay close 20)) 100)",
+  "abstract": "(mul (div (sub close (delay close W)) (delay close W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_089",
+  "source": "2 * ( SMA(CLOSE, 13, 2) - SMA(CLOSE, 27, 2) - SMA( SMA(CLOSE, 13, 2) - SMA(CLOSE, 27, 2) , 10, 2) )",
+  "tree": "(mul 2 (sub (sub (ts_sma close 13 2) (ts_sma close 27 2)) (ts_sma (sub (ts_sma close 13 2) (ts_sma close 27 2)) 10 2)))",
+  "abstract": "(mul C (sub (sub (ts_sma close W W) (ts_sma close W W)) (ts_sma (sub (ts_sma close W W) (ts_sma close W W)) W W)))",
+  "size": 24
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_090",
+  "source": "RANK(CORR(RANK(VWAP), RANK(VOLUME), 5)) * -1",
+  "tree": "(mul (rank (ts_corr (rank vwap) (rank volume) 5)) -1)",
+  "abstract": "(mul (rank (ts_corr (rank vwap) (rank volume) W)) C)",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_091",
+  "source": "( RANK((CLOSE - MAX(CLOSE, 5))) * RANK(CORR(MEAN(VOLUME, 40), LOW, 5)) ) * -1",
+  "tree": "(mul (mul (rank (sub close (ts_max close 5))) (rank (ts_corr (ts_mean volume 40) low 5))) -1)",
+  "abstract": "(mul (mul (rank (sub close (ts_max close W))) (rank (ts_corr (ts_mean volume W) low W))) C)",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_092",
+  "source": "MAX( RANK(DECAYLINEAR(DELTA(((CLOSE * 0.35) + (VWAP * 0.65)), 2), 3)), TSRANK(DECAYLINEAR(ABS(CORR((MEAN(VOLUME, 180)), CLOSE, 13)), 5), 15) ) * -1",
+  "tree": "(mul (elem_max (rank (decay_linear (delta (add (mul close 0.35) (mul vwap 0.65)) 2) 3)) (ts_rank (decay_linear (abs (ts_corr (ts_mean volume 180) close 13)) 5) 15)) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (delta (add (mul close C) (mul vwap C)) W) W)) (ts_rank (decay_linear (abs (ts_corr (ts_mean volume W) close W)) W) W)) C)",
+  "size": 26
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_093",
+  "source": "SUM((OPEN>=DELAY(OPEN,1)?0:MAX((OPEN-LOW),(OPEN-DELAY(OPEN,1)))),20)",
+  "tree": "(ts_sum (if (ge open (delay open 1)) 0 (elem_max (sub open low) (sub open (delay open 1)))) 20)",
+  "abstract": "(ts_sum (if (ge open (delay open W)) C (elem_max (sub open low) (sub open (delay open W)))) W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_094",
+  "source": "SUM((CLOSE>DELAY(CLOSE,1)?VOLUME:(CLOSE<DELAY(CLOSE,1)?-VOLUME:0)),30)",
+  "tree": "(ts_sum (if (gt close (delay close 1)) volume (if (lt close (delay close 1)) (neg volume) 0)) 30)",
+  "abstract": "(ts_sum (if (gt close (delay close W)) volume (if (lt close (delay close W)) (neg volume) C)) W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_095",
+  "source": "STD(AMOUNT,20)",
+  "tree": "(ts_std amount 20)",
+  "abstract": "(ts_std amount W)",
+  "size": 3
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_096",
+  "source": "SMA( SMA( (CLOSE - TSMIN(LOW, 9)) / (TSMAX(HIGH, 9) - TSMIN(LOW, 9)) * 100, 3, 1), 3, 1)",
+  "tree": "(ts_sma (ts_sma (mul (div (sub close (ts_min low 9)) (sub (ts_max high 9) (ts_min low 9))) 100) 3 1) 3 1)",
+  "abstract": "(ts_sma (ts_sma (mul (div (sub close (ts_min low W)) (sub (ts_max high W) (ts_min low W))) C) W W) W W)",
+  "size": 21
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_097",
+  "source": "STD(VOLUME,10)",
+  "tree": "(ts_std volume 10)",
+  "abstract": "(ts_std volume W)",
+  "size": 3
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_098",
+  "source": "((((DELTA((SUM(CLOSE, 100) / 100), 100) / DELAY(CLOSE, 100)) < 0.05) || ((DELTA((SUM(CLOSE, 100) / 100), 100) / DELAY(CLOSE, 100)) == 0.05)) ? (-1 * (CLOSE - TSMIN(CLOSE, 100))) : (-1 * DELTA(CLOSE, 3)))",
+  "tree": "(if (or (lt (div (delta (div (ts_sum close 100) 100) 100) (delay close 100)) 0.05) (eq (div (delta (div (ts_sum close 100) 100) 100) (delay close 100)) 0.05)) (mul -1 (sub close (ts_min close 100))) (mul -1 (delta close 3)))",
+  "abstract": "(if (or (lt (div (delta (div (ts_sum close W) C) W) (delay close W)) C) (eq (div (delta (div (ts_sum close W) C) W) (delay close W)) C)) (mul C (sub close (ts_min close W))) (mul C (delta close W)))",
+  "size": 40
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_099",
+  "source": "(-1 * RANK(COVARIANCE(RANK(CLOSE), RANK(VOLUME), 5)))",
+  "tree": "(mul -1 (rank (ts_cov (rank close) (rank volume) 5)))",
+  "abstract": "(mul C (rank (ts_cov (rank close) (rank volume) W)))",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_100",
+  "source": "STD(VOLUME,20)",
+  "tree": "(ts_std volume 20)",
+  "abstract": "(ts_std volume W)",
+  "size": 3
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_101",
+  "source": "((RANK(CORR(CLOSE, SUM(MEAN(VOLUME, 30), 37), 15)) < RANK(CORR(RANK(((HIGH * 0.1) + (VWAP * 0.9))), RANK(VOLUME), 11))) * -1)",
+  "tree": "(mul (lt (rank (ts_corr close (ts_sum (ts_mean volume 30) 37) 15)) (rank (ts_corr (rank (add (mul high 0.1) (mul vwap 0.9))) (rank volume) 11))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr close (ts_sum (ts_mean volume W) W) W)) (rank (ts_corr (rank (add (mul high C) (mul vwap C))) (rank volume) W))) C)",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_102",
+  "source": "SMA(MAX(VOLUME-DELAY(VOLUME,1),0),6,1)/SMA(ABS(VOLUME-DELAY(VOLUME,1)),6,1)*100",
+  "tree": "(mul (div (ts_sma (elem_max (sub volume (delay volume 1)) 0) 6 1) (ts_sma (abs (sub volume (delay volume 1))) 6 1)) 100)",
+  "abstract": "(mul (div (ts_sma (elem_max (sub volume (delay volume W)) C) W W) (ts_sma (abs (sub volume (delay volume W))) W W)) C)",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_103",
+  "source": "((20-LOWDAY(LOW,20))/20)*100",
+  "tree": "(mul (div (sub 20 (ts_lowday low 20)) 20) 100)",
+  "abstract": "(mul (div (sub C (ts_lowday low W)) C) C)",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_104",
+  "source": "(-1 * (DELTA(CORR(HIGH, VOLUME, 5), 5) * RANK(STD(CLOSE, 20))))",
+  "tree": "(mul -1 (mul (delta (ts_corr high volume 5) 5) (rank (ts_std close 20))))",
+  "abstract": "(mul C (mul (delta (ts_corr high volume W) W) (rank (ts_std close W))))",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_105",
+  "source": "(-1 * CORR(RANK(OPEN), RANK(VOLUME), 10))",
+  "tree": "(mul -1 (ts_corr (rank open) (rank volume) 10))",
+  "abstract": "(mul C (ts_corr (rank open) (rank volume) W))",
+  "size": 8
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_106",
+  "source": "CLOSE-DELAY(CLOSE,20)",
+  "tree": "(sub close (delay close 20))",
+  "abstract": "(sub close (delay close W))",
+  "size": 5
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_107",
+  "source": "(((-1 * RANK((OPEN - DELAY(HIGH, 1)))) * RANK((OPEN - DELAY(CLOSE, 1)))) * RANK((OPEN - DELAY(LOW, 1))))",
+  "tree": "(mul (mul (mul -1 (rank (sub open (delay high 1)))) (rank (sub open (delay close 1)))) (rank (sub open (delay low 1))))",
+  "abstract": "(mul (mul (mul C (rank (sub open (delay high W)))) (rank (sub open (delay close W)))) (rank (sub open (delay low W))))",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_108",
+  "source": "((RANK((HIGH - MIN(HIGH, 2)))^RANK(CORR((VWAP), (MEAN(VOLUME,120)), 6))) * -1)",
+  "tree": "(mul (pow (rank (sub high (ts_min high 2))) (rank (ts_corr vwap (ts_mean volume 120) 6))) -1)",
+  "abstract": "(mul (pow (rank (sub high (ts_min high W))) (rank (ts_corr vwap (ts_mean volume W) W))) C)",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_109",
+  "source": "SMA(HIGH-LOW,10,2)/SMA(SMA(HIGH-LOW,10,2),10,2)",
+  "tree": "(div (ts_sma (sub high low) 10 2) (ts_sma (ts_sma (sub high low) 10 2) 10 2))",
+  "abstract": "(div (ts_sma (sub high low) W W) (ts_sma (ts_sma (sub high low) W W) W W))",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_110",
+  "source": "SUM(MAX(0,HIGH-DELAY(CLOSE,1)),20)/SUM(MAX(0,DELAY(CLOSE,1)-LOW),20)*100",
+  "tree": "(mul (div (ts_sum (elem_max 0 (sub high (delay close 1))) 20) (ts_sum (elem_max 0 (sub (delay close 1) low)) 20)) 100)",
+  "abstract": "(mul (div (ts_sum (elem_max C (sub high (delay close W))) W) (ts_sum (elem_max C (sub (delay close W) low)) W)) C)",
+  "size": 21
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_111",
+  "source": "SMA(VOL*((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW),11,2)-SMA(VOL*((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW),4,2)",
+  "tree": "(sub (ts_sma (div (mul volume (sub (sub close low) (sub high close))) (sub high low)) 11 2) (ts_sma (div (mul volume (sub (sub close low) (sub high close))) (sub high low)) 4 2))",
+  "abstract": "(sub (ts_sma (div (mul volume (sub (sub close low) (sub high close))) (sub high low)) W W) (ts_sma (div (mul volume (sub (sub close low) (sub high close))) (sub high low)) W W))",
+  "size": 33
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_112",
+  "source": "( SUM((CLOSE - DELAY(CLOSE, 1) > 0 ? CLOSE - DELAY(CLOSE, 1) : 0), 12) - SUM((CLOSE - DELAY(CLOSE, 1) < 0 ? ABS(CLOSE - DELAY(CLOSE, 1)) : 0), 12)) / ( SUM((CLOSE - DELAY(CLOSE, 1) > 0 ? CLOSE - DELAY(CLOSE, 1) : 0), 12) + SUM((CLOSE - DELAY(CLOSE, 1) < 0 ? ABS(CLOSE - DELAY(CLOSE, 1)) : 0), 12)) * 100",
+  "tree": "(mul (div (sub (ts_sum (if (gt (sub close (delay close 1)) 0) (sub close (delay close 1)) 0) 12) (ts_sum (if (lt (sub close (delay close 1)) 0) (abs (sub close (delay close 1))) 0) 12)) (add (ts_sum (if (gt (sub close (delay close 1)) 0) (sub close (delay close 1)) 0) 12) (ts_sum (if (lt (sub close (delay close 1)) 0) (abs (sub close (delay close 1))) 0) 12))) 100)",
+  "abstract": "(mul (div (sub (ts_sum (if (gt (sub close (delay close W)) C) (sub close (delay close W)) C) W) (ts_sum (if (lt (sub close (delay close W)) C) (abs (sub close (delay close W))) C) W)) (add (ts_sum (if (gt (sub close (delay close W)) C) (sub close (delay close W)) C) W) (ts_sum (if (lt (sub close (delay close W)) C) (abs (sub close (delay close W))) C) W))) C)",
+  "size": 71
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_113",
+  "source": "-1 * ( (RANK((SUM(DELAY(CLOSE, 5), 20) / 20)) * CORR(CLOSE, VOLUME, 2)) * RANK(CORR(SUM(CLOSE, 5), SUM(CLOSE, 20), 2)) )",
+  "tree": "(mul -1 (mul (mul (rank (div (ts_sum (delay close 5) 20) 20)) (ts_corr close volume 2)) (rank (ts_corr (ts_sum close 5) (ts_sum close 20) 2))))",
+  "abstract": "(mul C (mul (mul (rank (div (ts_sum (delay close W) W) C)) (ts_corr close volume W)) (rank (ts_corr (ts_sum close W) (ts_sum close W) W))))",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_114",
+  "source": "(RANK(DELAY(((HIGH - LOW) / (SUM(CLOSE, 5) / 5)), 2)) * RANK(RANK(VOLUME))) / (((HIGH - LOW) / (SUM(CLOSE, 5) / 5)) / (VWAP - CLOSE))",
+  "tree": "(div (mul (rank (delay (div (sub high low) (div (ts_sum close 5) 5)) 2)) (rank (rank volume))) (div (div (sub high low) (div (ts_sum close 5) 5)) (sub vwap close)))",
+  "abstract": "(div (mul (rank (delay (div (sub high low) (div (ts_sum close W) C)) W)) (rank (rank volume))) (div (div (sub high low) (div (ts_sum close W) C)) (sub vwap close)))",
+  "size": 30
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_115",
+  "source": "RANK(CORR(((HIGH * 0.9) + (CLOSE * 0.1)), MEAN(VOLUME, 30), 10)) ^ RANK(CORR(TSRANK(((HIGH + LOW) / 2), 4), TSRANK(VOLUME, 10), 7))",
+  "tree": "(pow (rank (ts_corr (add (mul high 0.9) (mul close 0.1)) (ts_mean volume 30) 10)) (rank (ts_corr (ts_rank (div (add high low) 2) 4) (ts_rank volume 10) 7)))",
+  "abstract": "(pow (rank (ts_corr (add (mul high C) (mul close C)) (ts_mean volume W) W)) (rank (ts_corr (ts_rank (div (add high low) C) W) (ts_rank volume W) W)))",
+  "size": 27
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_116",
+  "source": "REGBETA(CLOSE,SEQUENCE,20)",
+  "tree": "(ts_regbeta close seq 20)",
+  "abstract": "(ts_regbeta close seq W)",
+  "size": 4
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_117",
+  "source": "(TSRANK(VOLUME, 32) * (1 - TSRANK(((CLOSE + HIGH) - LOW), 16))) * (1 - TSRANK(RET, 32))",
+  "tree": "(mul (mul (ts_rank volume 32) (sub 1 (ts_rank (sub (add close high) low) 16))) (sub 1 (ts_rank (sub (div close (delay close 1)) 1) 32)))",
+  "abstract": "(mul (mul (ts_rank volume W) (sub C (ts_rank (sub (add close high) low) W))) (sub C (ts_rank (sub (div close (delay close W)) C) W)))",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_118",
+  "source": "SUM(HIGH-OPEN,20)/SUM(OPEN-LOW,20)*100",
+  "tree": "(mul (div (ts_sum (sub high open) 20) (ts_sum (sub open low) 20)) 100)",
+  "abstract": "(mul (div (ts_sum (sub high open) W) (ts_sum (sub open low) W)) C)",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_119",
+  "source": "RANK(DECAYLINEAR(CORR(VWAP, SUM(MEAN(VOLUME, 5), 26), 5), 7)) - RANK(DECAYLINEAR(TSRANK(MIN(CORR(RANK(OPEN), RANK(MEAN(VOLUME, 15)), 21), 9), 7), 8))",
+  "tree": "(sub (rank (decay_linear (ts_corr vwap (ts_sum (ts_mean volume 5) 26) 5) 7)) (rank (decay_linear (ts_rank (ts_min (ts_corr (rank open) (rank (ts_mean volume 15)) 21) 9) 7) 8)))",
+  "abstract": "(sub (rank (decay_linear (ts_corr vwap (ts_sum (ts_mean volume W) W) W) W)) (rank (decay_linear (ts_rank (ts_min (ts_corr (rank open) (rank (ts_mean volume W)) W) W) W) W)))",
+  "size": 27
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_120",
+  "source": "(RANK((VWAP - CLOSE)) / RANK((VWAP + CLOSE)))",
+  "tree": "(div (rank (sub vwap close)) (rank (add vwap close)))",
+  "abstract": "(div (rank (sub vwap close)) (rank (add vwap close)))",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_121",
+  "source": "(RANK((VWAP - MIN(VWAP, 12))) ^ TSRANK(CORR(TSRANK(VWAP, 20), TSRANK(MEAN(VOLUME, 60), 2), 18), 3)) * -1",
+  "tree": "(mul (pow (rank (sub vwap (ts_min vwap 12))) (ts_rank (ts_corr (ts_rank vwap 20) (ts_rank (ts_mean volume 60) 2) 18) 3)) -1)",
+  "abstract": "(mul (pow (rank (sub vwap (ts_min vwap W))) (ts_rank (ts_corr (ts_rank vwap W) (ts_rank (ts_mean volume W) W) W) W)) C)",
+  "size": 21
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_122",
+  "source": "(SMA(SMA(SMA(LOG(CLOSE), 13, 2), 13, 2), 13, 2) - DELAY(SMA(SMA(SMA(LOG(CLOSE), 13, 2), 13, 2), 13, 2), 1)) / DELAY(SMA(SMA(SMA(LOG(CLOSE), 13, 2), 13, 2), 13, 2), 1)",
+  "tree": "(div (sub (ts_sma (ts_sma (ts_sma (log close) 13 2) 13 2) 13 2) (delay (ts_sma (ts_sma (ts_sma (log close) 13 2) 13 2) 13 2) 1)) (delay (ts_sma (ts_sma (ts_sma (log close) 13 2) 13 2) 13 2) 1))",
+  "abstract": "(div (sub (ts_sma (ts_sma (ts_sma (log close) W W) W W) W W) (delay (ts_sma (ts_sma (ts_sma (log close) W W) W W) W W) W)) (delay (ts_sma (ts_sma (ts_sma (log close) W W) W W) W W) W))",
+  "size": 39
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_123",
+  "source": "(RANK(CORR(SUM(((HIGH + LOW) / 2), 20), SUM(MEAN(VOLUME, 60), 20), 9)) < RANK(CORR(LOW, VOLUME, 6))) * -1",
+  "tree": "(mul (lt (rank (ts_corr (ts_sum (div (add high low) 2) 20) (ts_sum (ts_mean volume 60) 20) 9)) (rank (ts_corr low volume 6))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr (ts_sum (div (add high low) C) W) (ts_sum (ts_mean volume W) W) W)) (rank (ts_corr low volume W))) C)",
+  "size": 23
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_124",
+  "source": "(CLOSE - VWAP) / DECAYLINEAR(RANK(TSMAX(CLOSE, 30)),2)",
+  "tree": "(div (sub close vwap) (decay_linear (rank (ts_max close 30)) 2))",
+  "abstract": "(div (sub close vwap) (decay_linear (rank (ts_max close W)) W))",
+  "size": 10
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_125",
+  "source": "RANK(DECAYLINEAR(CORR((VWAP), MEAN(VOLUME, 80), 17), 20)) / RANK(DECAYLINEAR(DELTA(((CLOSE * 0.5) + (VWAP * 0.5)), 3), 16))",
+  "tree": "(div (rank (decay_linear (ts_corr vwap (ts_mean volume 80) 17) 20)) (rank (decay_linear (delta (add (mul close 0.5) (mul vwap 0.5)) 3) 16)))",
+  "abstract": "(div (rank (decay_linear (ts_corr vwap (ts_mean volume W) W) W)) (rank (decay_linear (delta (add (mul close C) (mul vwap C)) W) W)))",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_126",
+  "source": "(CLOSE+HIGH+LOW)/3",
+  "tree": "(div (add (add close high) low) 3)",
+  "abstract": "(div (add (add close high) low) C)",
+  "size": 7
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_127",
+  "source": "(MEAN((100*(CLOSE-MAX(CLOSE,12))/(MAX(CLOSE,12)))^2))^(1/2)",
+  "tree": "(pow (ts_mean (pow (div (mul 100 (sub close (ts_max close 12))) (ts_max close 12)) 2)) (div 1 2))",
+  "abstract": "(pow (ts_mean (pow (div (mul C (sub close (ts_max close W))) (ts_max close W)) C)) (div C C))",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_128",
+  "source": "100 - ( 100 / (1 + SUM(((HIGH + LOW + CLOSE) / 3 > DELAY((HIGH + LOW + CLOSE) / 3, 1) ? (HIGH + LOW + CLOSE) / 3 * VOLUME : 0), 14) / SUM(((HIGH + LOW + CLOSE) / 3 < DELAY((HIGH + LOW + CLOSE) / 3, 1) ? (HIGH + LOW + CLOSE) / 3 * VOLUME : 0), 14)) )",
+  "tree": "(sub 100 (div 100 (add 1 (div (ts_sum (if (gt (div (add (add high low) close) 3) (delay (div (add (add high low) close) 3) 1)) (mul (div (add (add high low) close) 3) volume) 0) 14) (ts_sum (if (lt (div (add (add high low) close) 3) (delay (div (add (add high low) close) 3) 1)) (mul (div (add (add high low) close) 3) volume) 0) 14)))))",
+  "abstract": "(sub C (div C (add C (div (ts_sum (if (gt (div (add (add high low) close) C) (delay (div (add (add high low) close) C) W)) (mul (div (add (add high low) close) C) volume) C) W) (ts_sum (if (lt (div (add (add high low) close) C) (delay (div (add (add high low) close) C) W)) (mul (div (add (add high low) close) C) volume) C) W)))))",
+  "size": 67
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_129",
+  "source": "SUM((CLOSE-DELAY(CLOSE,1)<0?ABS(CLOSE-DELAY(CLOSE,1)):0),12)",
+  "tree": "(ts_sum (if (lt (sub close (delay close 1)) 0) (abs (sub close (delay close 1))) 0) 12)",
+  "abstract": "(ts_sum (if (lt (sub close (delay close W)) C) (abs (sub close (delay close W))) C) W)",
+  "size": 17
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_130",
+  "source": "RANK(DECAYLINEAR(CORR(((HIGH + LOW) / 2), MEAN(VOLUME, 40), 9), 10)) / RANK(DECAYLINEAR(CORR(RANK(VWAP), RANK(VOLUME), 7), 3))",
+  "tree": "(div (rank (decay_linear (ts_corr (div (add high low) 2) (ts_mean volume 40) 9) 10)) (rank (decay_linear (ts_corr (rank vwap) (rank volume) 7) 3)))",
+  "abstract": "(div (rank (decay_linear (ts_corr (div (add high low) C) (ts_mean volume W) W) W)) (rank (decay_linear (ts_corr (rank vwap) (rank volume) W) W)))",
+  "size": 23
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_131",
+  "source": "(RANK(DELAT(VWAP, 1))^TSRANK(CORR(CLOSE,MEAN(VOLUME,50), 18), 18))",
+  "tree": "(pow (rank (delta vwap 1)) (ts_rank (ts_corr close (ts_mean volume 50) 18) 18))",
+  "abstract": "(pow (rank (delta vwap W)) (ts_rank (ts_corr close (ts_mean volume W) W) W))",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_132",
+  "source": "MEAN(AMOUNT,20)",
+  "tree": "(ts_mean amount 20)",
+  "abstract": "(ts_mean amount W)",
+  "size": 3
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_133",
+  "source": "((20-HIGHDAY(HIGH,20))/20)*100-((20-LOWDAY(LOW,20))/20)*100",
+  "tree": "(sub (mul (div (sub 20 (ts_highday high 20)) 20) 100) (mul (div (sub 20 (ts_lowday low 20)) 20) 100))",
+  "abstract": "(sub (mul (div (sub C (ts_highday high W)) C) C) (mul (div (sub C (ts_lowday low W)) C) C))",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_134",
+  "source": "(CLOSE-DELAY(CLOSE,12))/DELAY(CLOSE,12)*VOLUME",
+  "tree": "(mul (div (sub close (delay close 12)) (delay close 12)) volume)",
+  "abstract": "(mul (div (sub close (delay close W)) (delay close W)) volume)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_135",
+  "source": "SMA(DELAY(CLOSE/DELAY(CLOSE,20),1),20,1)",
+  "tree": "(ts_sma (delay (div close (delay close 20)) 1) 20 1)",
+  "abstract": "(ts_sma (delay (div close (delay close W)) W) W W)",
+  "size": 10
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_136",
+  "source": "((-1 * RANK(DELTA(RET, 3))) * CORR(OPEN, VOLUME, 10))",
+  "tree": "(mul (mul -1 (rank (delta (sub (div close (delay close 1)) 1) 3))) (ts_corr open volume 10))",
+  "abstract": "(mul (mul C (rank (delta (sub (div close (delay close W)) C) W))) (ts_corr open volume W))",
+  "size": 17
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_138",
+  "source": "( RANK(DECAYLINEAR(DELTA((((LOW * 0.7) + (VWAP * 0.3))), 3), 20)) - TSRANK(DECAYLINEAR(TSRANK(CORR(TSRANK(LOW, 8), TSRANK(MEAN(VOLUME, 60), 17), 5), 19), 16), 7) ) * -1",
+  "tree": "(mul (sub (rank (decay_linear (delta (add (mul low 0.7) (mul vwap 0.3)) 3) 20)) (ts_rank (decay_linear (ts_rank (ts_corr (ts_rank low 8) (ts_rank (ts_mean volume 60) 17) 5) 19) 16) 7)) -1)",
+  "abstract": "(mul (sub (rank (decay_linear (delta (add (mul low C) (mul vwap C)) W) W)) (ts_rank (decay_linear (ts_rank (ts_corr (ts_rank low W) (ts_rank (ts_mean volume W) W) W) W) W) W)) C)",
+  "size": 31
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_139",
+  "source": "(-1 * CORR(OPEN, VOLUME, 10))",
+  "tree": "(mul -1 (ts_corr open volume 10))",
+  "abstract": "(mul C (ts_corr open volume W))",
+  "size": 6
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_140",
+  "source": "MIN( RANK(DECAYLINEAR(((RANK(OPEN) + RANK(LOW)) - (RANK(HIGH) + RANK(CLOSE))), 8)), TSRANK(DECAYLINEAR(CORR(TSRANK(CLOSE, 8), TSRANK(MEAN(VOLUME, 60), 20), 8), 7), 3) )",
+  "tree": "(elem_min (rank (decay_linear (sub (add (rank open) (rank low)) (add (rank high) (rank close))) 8)) (ts_rank (decay_linear (ts_corr (ts_rank close 8) (ts_rank (ts_mean volume 60) 20) 8) 7) 3))",
+  "abstract": "(elem_min (rank (decay_linear (sub (add (rank open) (rank low)) (add (rank high) (rank close))) W)) (ts_rank (decay_linear (ts_corr (ts_rank close W) (ts_rank (ts_mean volume W) W) W) W) W))",
+  "size": 29
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_141",
+  "source": "(RANK(CORR(RANK(HIGH), RANK(MEAN(VOLUME,15)), 9))* -1)",
+  "tree": "(mul (rank (ts_corr (rank high) (rank (ts_mean volume 15)) 9)) -1)",
+  "abstract": "(mul (rank (ts_corr (rank high) (rank (ts_mean volume W)) W)) C)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_142",
+  "source": "(((-1 * RANK(TSRANK(CLOSE, 10))) * RANK(DELTA(DELTA(CLOSE, 1), 1))) * RANK(TSRANK((VOLUME /MEAN(VOLUME,20)), 5)))",
+  "tree": "(mul (mul (mul -1 (rank (ts_rank close 10))) (rank (delta (delta close 1) 1))) (rank (ts_rank (div volume (ts_mean volume 20)) 5)))",
+  "abstract": "(mul (mul (mul C (rank (ts_rank close W))) (rank (delta (delta close W) W))) (rank (ts_rank (div volume (ts_mean volume W)) W)))",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_144",
+  "source": "SUMIF(ABS(CLOSE / DELAY(CLOSE, 1) - 1) / AMOUNT, 20, CLOSE < DELAY(CLOSE, 1)) / COUNT(CLOSE < DELAY(CLOSE, 1), 20)",
+  "tree": "(div (ts_sumif (div (abs (sub (div close (delay close 1)) 1)) amount) 20 (lt close (delay close 1))) (ts_count (lt close (delay close 1)) 20))",
+  "abstract": "(div (ts_sumif (div (abs (sub (div close (delay close W)) C)) amount) W (lt close (delay close W))) (ts_count (lt close (delay close W)) W))",
+  "size": 25
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_145",
+  "source": "(MEAN(VOLUME,9)-MEAN(VOLUME,26))/MEAN(VOLUME,12)*100",
+  "tree": "(mul (div (sub (ts_mean volume 9) (ts_mean volume 26)) (ts_mean volume 12)) 100)",
+  "abstract": "(mul (div (sub (ts_mean volume W) (ts_mean volume W)) (ts_mean volume W)) C)",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_146",
+  "source": "MEAN((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1)-SMA((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1),61,2),20)*((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1)-SMA((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1),61,2))/SMA(((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1)-((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1)-SMA((CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1),61,2)))^2,61,2)",
+  "tree": "(div (mul (ts_mean (sub (div (sub close (delay close 1)) (delay close 1)) (ts_sma (div (sub close (delay close 1)) (delay close 1)) 61 2)) 20) (sub (div (sub close (delay close 1)) (delay close 1)) (ts_sma (div (sub close (delay close 1)) (delay close 1)) 61 2))) (ts_sma (pow (sub (div (sub close (delay close 1)) (delay close 1)) (sub (div (sub close (delay close 1)) (delay close 1)) (ts_sma (div (sub close (delay close 1)) (delay close 1)) 61 2))) 2) 61 2))",
+  "abstract": "(div (mul (ts_mean (sub (div (sub close (delay close W)) (delay close W)) (ts_sma (div (sub close (delay close W)) (delay close W)) W W)) W) (sub (div (sub close (delay close W)) (delay close W)) (ts_sma (div (sub close (delay close W)) (delay close W)) W W))) (ts_sma (pow (sub (div (sub close (delay close W)) (delay close W)) (sub (div (sub close (delay close W)) (delay close W)) (ts_sma (div (sub close (delay close W)) (delay close W)) W W))) C) W W))",
+  "size": 85
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_147",
+  "source": "REGBETA(MEAN(CLOSE,12),SEQUENCE(12))",
+  "tree": "(ts_regbeta (ts_mean close 12) (sequence 12))",
+  "abstract": "(ts_regbeta (ts_mean close W) (sequence C))",
+  "size": 6
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_148",
+  "source": "(RANK(CORR((OPEN), SUM(MEAN(VOLUME, 60), 9), 6)) < RANK((OPEN - TSMIN(OPEN, 14)))) * -1",
+  "tree": "(mul (lt (rank (ts_corr open (ts_sum (ts_mean volume 60) 9) 6)) (rank (sub open (ts_min open 14)))) -1)",
+  "abstract": "(mul (lt (rank (ts_corr open (ts_sum (ts_mean volume W) W) W)) (rank (sub open (ts_min open W)))) C)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_149",
+  "source": "REGBETA( FILTER(CLOSE / DELAY(CLOSE, 1) - 1, BANCHMARKINDEXCLOSE < DELAY(BANCHMARKINDEXCLOSE, 1)), FILTER(BANCHMARKINDEXCLOSE / DELAY(BANCHMARKINDEXCLOSE, 1) - 1, BANCHMARKINDEXCLOSE < DELAY(BANCHMARKINDEXCLOSE, 1)), 252)",
+  "tree": "(ts_regbeta (filter (sub (div close (delay close 1)) 1) (lt bm_close (delay bm_close 1))) (filter (sub (div bm_close (delay bm_close 1)) 1) (lt bm_close (delay bm_close 1))) 252)",
+  "abstract": "(ts_regbeta (filter (sub (div close (delay close W)) C) (lt bm_close (delay bm_close W))) (filter (sub (div bm_close (delay bm_close W)) C) (lt bm_close (delay bm_close W))) W)",
+  "size": 28
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_150",
+  "source": "(CLOSE+HIGH+LOW)/3*VOLUME",
+  "tree": "(mul (div (add (add close high) low) 3) volume)",
+  "abstract": "(mul (div (add (add close high) low) C) volume)",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_151",
+  "source": "SMA(CLOSE-DELAY(CLOSE,20),20,1)",
+  "tree": "(ts_sma (sub close (delay close 20)) 20 1)",
+  "abstract": "(ts_sma (sub close (delay close W)) W W)",
+  "size": 8
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_152",
+  "source": "SMA(MEAN(DELAY(SMA(DELAY(CLOSE/DELAY(CLOSE,9),1),9,1),1),12)-MEAN(DELAY(SMA(DELAY(CLOSE/DELAY(CLOSE,9),1),9,1),1),26),9,1)",
+  "tree": "(ts_sma (sub (ts_mean (delay (ts_sma (delay (div close (delay close 9)) 1) 9 1) 1) 12) (ts_mean (delay (ts_sma (delay (div close (delay close 9)) 1) 9 1) 1) 26)) 9 1)",
+  "abstract": "(ts_sma (sub (ts_mean (delay (ts_sma (delay (div close (delay close W)) W) W W) W) W) (ts_mean (delay (ts_sma (delay (div close (delay close W)) W) W W) W) W)) W W)",
+  "size": 32
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_153",
+  "source": "(MEAN(CLOSE,3)+MEAN(CLOSE,6)+MEAN(CLOSE,12)+MEAN(CLOSE,24))/4",
+  "tree": "(div (add (add (add (ts_mean close 3) (ts_mean close 6)) (ts_mean close 12)) (ts_mean close 24)) 4)",
+  "abstract": "(div (add (add (add (ts_mean close W) (ts_mean close W)) (ts_mean close W)) (ts_mean close W)) C)",
+  "size": 17
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_154",
+  "source": "((VWAP - MIN(VWAP, 16))) < (CORR(VWAP, MEAN(VOLUME,180), 18))",
+  "tree": "(lt (sub vwap (ts_min vwap 16)) (ts_corr vwap (ts_mean volume 180) 18))",
+  "abstract": "(lt (sub vwap (ts_min vwap W)) (ts_corr vwap (ts_mean volume W) W))",
+  "size": 12
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_155",
+  "source": "SMA(VOLUME,13,2)-SMA(VOLUME,27,2)-SMA(SMA(VOLUME,13,2)-SMA(VOLUME,27,2),10,2)",
+  "tree": "(sub (sub (ts_sma volume 13 2) (ts_sma volume 27 2)) (ts_sma (sub (ts_sma volume 13 2) (ts_sma volume 27 2)) 10 2))",
+  "abstract": "(sub (sub (ts_sma volume W W) (ts_sma volume W W)) (ts_sma (sub (ts_sma volume W W) (ts_sma volume W W)) W W))",
+  "size": 22
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_156",
+  "source": "MAX( RANK(DECAYLINEAR(DELTA(VWAP, 5), 3)), RANK(DECAYLINEAR((( DELTA(((OPEN * 0.15) + (LOW * 0.85)), 2) / ((OPEN * 0.15) + (LOW * 0.85))) * -1), 3)) ) * -1",
+  "tree": "(mul (elem_max (rank (decay_linear (delta vwap 5) 3)) (rank (decay_linear (mul (div (delta (add (mul open 0.15) (mul low 0.85)) 2) (add (mul open 0.15) (mul low 0.85))) -1) 3))) -1)",
+  "abstract": "(mul (elem_max (rank (decay_linear (delta vwap W) W)) (rank (decay_linear (mul (div (delta (add (mul open C) (mul low C)) W) (add (mul open C) (mul low C))) C) W))) C)",
+  "size": 31
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_157",
+  "source": "MIN(RANK(RANK(LOG(SUM(TSMIN(RANK(RANK((-1 * RANK(DELTA((CLOSE - 1), 5))))), 2), 1)))), 5) + TSRANK(DELAY((-1 * RET), 6), 5)",
+  "tree": "(add (ts_min (rank (rank (log (ts_sum (ts_min (rank (rank (mul -1 (rank (delta (sub close 1) 5))))) 2) 1)))) 5) (ts_rank (delay (mul -1 (sub (div close (delay close 1)) 1)) 6) 5))",
+  "abstract": "(add (ts_min (rank (rank (log (ts_sum (ts_min (rank (rank (mul C (rank (delta (sub close C) W))))) W) W)))) W) (ts_rank (delay (mul C (sub (div close (delay close W)) C)) W) W))",
+  "size": 33
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_158",
+  "source": "((HIGH - SMA(CLOSE, 15, 2)) - (LOW - SMA(CLOSE, 15, 2))) / CLOSE",
+  "tree": "(div (sub (sub high (ts_sma close 15 2)) (sub low (ts_sma close 15 2))) close)",
+  "abstract": "(div (sub (sub high (ts_sma close W W)) (sub low (ts_sma close W W))) close)",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_159",
+  "source": "((CLOSE-SUM(MIN(LOW,DELAY(CLOSE,1)),6))/SUM(MAX(HIGH,DELAY(CLOSE,1))-MIN(LOW,DELAY(CLOSE,1)),6)*12*24+(CLOSE-SUM(MIN(LOW,DELAY(CLOSE,1)),12))/SUM(MAX(HIGH,DELAY(CLOSE,1))-MIN(LOW,DELAY(CLOSE,1)),12)*6*24+(CLOSE-SUM(MIN(LOW,DELAY(CLOSE,1)),24))/SUM(MAX(HIGH,DELAY(CLOSE,1))-MIN(LOW,DELAY(CLOSE,1)),24)*6*24)*100/(6*12+6*24+12*24)",
+  "tree": "(div (mul (add (add (mul (mul (div (sub close (ts_sum (elem_min low (delay close 1)) 6)) (ts_sum (sub (elem_max high (delay close 1)) (elem_min low (delay close 1))) 6)) 12) 24) (mul (mul (div (sub close (ts_sum (elem_min low (delay close 1)) 12)) (ts_sum (sub (elem_max high (delay close 1)) (elem_min low (delay close 1))) 12)) 6) 24)) (mul (mul (div (sub close (ts_sum (elem_min low (delay close 1)) 24)) (ts_sum (sub (elem_max high (delay close 1)) (elem_min low (delay close 1))) 24)) 6) 24)) 100) (add (add (mul 6 12) (mul 6 24)) (mul 12 24)))",
+  "abstract": "(div (mul (add (add (mul (mul (div (sub close (ts_sum (elem_min low (delay close W)) W)) (ts_sum (sub (elem_max high (delay close W)) (elem_min low (delay close W))) W)) C) C) (mul (mul (div (sub close (ts_sum (elem_min low (delay close W)) W)) (ts_sum (sub (elem_max high (delay close W)) (elem_min low (delay close W))) W)) C) C)) (mul (mul (div (sub close (ts_sum (elem_min low (delay close W)) W)) (ts_sum (sub (elem_max high (delay close W)) (elem_min low (delay close W))) W)) C) C)) C) (add (add (mul C C) (mul C C)) (mul C C)))",
+  "size": 97
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_160",
+  "source": "SMA((CLOSE <= DELAY(CLOSE, 1) ? STD(CLOSE, 20) : 0), 20, 1)",
+  "tree": "(ts_sma (if (le close (delay close 1)) (ts_std close 20) 0) 20 1)",
+  "abstract": "(ts_sma (if (le close (delay close W)) (ts_std close W) C) W W)",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_161",
+  "source": "MEAN(MAX(MAX((HIGH-LOW),ABS(DELAY(CLOSE,1)-HIGH)),ABS(DELAY(CLOSE,1)-LOW)),12)",
+  "tree": "(ts_mean (elem_max (elem_max (sub high low) (abs (sub (delay close 1) high))) (abs (sub (delay close 1) low))) 12)",
+  "abstract": "(ts_mean (elem_max (elem_max (sub high low) (abs (sub (delay close W) high))) (abs (sub (delay close W) low))) W)",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_162",
+  "source": "(SMA(MAX(CLOSE-DELAY(CLOSE,1),0),12,1)/SMA(ABS(CLOSE-DELAY(CLOSE,1)),12,1)*100-MIN(SMA(MAX(CLOSE-DELAY(CLOSE,1),0),12,1)/SMA(ABS(CLOSE-DELAY(CLOSE,1)),12,1)*100,12))/(MAX(SMA(MAX(CLOSE-DELAY(CLOSE,1),0),12,1)/SMA(ABS(CLOSE-DELAY(CLOSE,1)),12,1)*100,12)-MIN(SMA(MAX(CLOSE-DELAY(CLOSE,1),0),12,1)/SMA(ABS(CLOSE-DELAY(CLOSE,1)),12,1)*100,12))",
+  "tree": "(div (sub (mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 12 1) (ts_sma (abs (sub close (delay close 1))) 12 1)) 100) (ts_min (mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 12 1) (ts_sma (abs (sub close (delay close 1))) 12 1)) 100) 12)) (sub (ts_max (mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 12 1) (ts_sma (abs (sub close (delay close 1))) 12 1)) 100) 12) (ts_min (mul (div (ts_sma (elem_max (sub close (delay close 1)) 0) 12 1) (ts_sma (abs (sub close (delay close 1))) 12 1)) 100) 12)))",
+  "abstract": "(div (sub (mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C) (ts_min (mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C) W)) (sub (ts_max (mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C) W) (ts_min (mul (div (ts_sma (elem_max (sub close (delay close W)) C) W W) (ts_sma (abs (sub close (delay close W))) W W)) C) W)))",
+  "size": 97
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_163",
+  "source": "RANK(((((-1 * RET) * MEAN(VOLUME,20)) * VWAP) * (HIGH - CLOSE)))",
+  "tree": "(rank (mul (mul (mul (mul -1 (sub (div close (delay close 1)) 1)) (ts_mean volume 20)) vwap) (sub high close)))",
+  "abstract": "(rank (mul (mul (mul (mul C (sub (div close (delay close W)) C)) (ts_mean volume W)) vwap) (sub high close)))",
+  "size": 20
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_164",
+  "source": "SMA(( ((CLOSE > DELAY(CLOSE, 1)) ? 1 / (CLOSE - DELAY(CLOSE, 1)) : 1) - MIN(((CLOSE > DELAY(CLOSE, 1)) ? 1 / (CLOSE - DELAY(CLOSE, 1)) : 1), 12) ) / (HIGH - LOW) * 100, 13, 2)",
+  "tree": "(ts_sma (mul (div (sub (if (gt close (delay close 1)) (div 1 (sub close (delay close 1))) 1) (ts_min (if (gt close (delay close 1)) (div 1 (sub close (delay close 1))) 1) 12)) (sub high low)) 100) 13 2)",
+  "abstract": "(ts_sma (mul (div (sub (if (gt close (delay close W)) (div C (sub close (delay close W))) C) (ts_min (if (gt close (delay close W)) (div C (sub close (delay close W))) C) W)) (sub high low)) C) W W)",
+  "size": 40
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_165",
+  "source": "MAX(SUMAC(CLOSE-MEAN(CLOSE,48)))-MIN(SUMAC(CLOSE-MEAN(CLOSE,48)))/STD(CLOSE,48)",
+  "tree": "(sub (elem_max (cumsum (sub close (ts_mean close 48)))) (div (elem_min (cumsum (sub close (ts_mean close 48)))) (ts_std close 48)))",
+  "abstract": "(sub (elem_max (cumsum (sub close (ts_mean close W)))) (div (elem_min (cumsum (sub close (ts_mean close W)))) (ts_std close W)))",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_167",
+  "source": "SUM((CLOSE-DELAY(CLOSE,1)>0?CLOSE-DELAY(CLOSE,1):0),12)",
+  "tree": "(ts_sum (if (gt (sub close (delay close 1)) 0) (sub close (delay close 1)) 0) 12)",
+  "abstract": "(ts_sum (if (gt (sub close (delay close W)) C) (sub close (delay close W)) C) W)",
+  "size": 16
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_168",
+  "source": "(-1*VOLUME/MEAN(VOLUME,20))",
+  "tree": "(div (mul -1 volume) (ts_mean volume 20))",
+  "abstract": "(div (mul C volume) (ts_mean volume W))",
+  "size": 7
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_169",
+  "source": "SMA( MEAN(DELAY(SMA(CLOSE - DELAY(CLOSE, 1), 9, 1), 1), 12) - MEAN(DELAY(SMA(CLOSE - DELAY(CLOSE, 1), 9, 1), 1), 26), 10, 1)",
+  "tree": "(ts_sma (sub (ts_mean (delay (ts_sma (sub close (delay close 1)) 9 1) 1) 12) (ts_mean (delay (ts_sma (sub close (delay close 1)) 9 1) 1) 26)) 10 1)",
+  "abstract": "(ts_sma (sub (ts_mean (delay (ts_sma (sub close (delay close W)) W W) W) W) (ts_mean (delay (ts_sma (sub close (delay close W)) W W) W) W)) W W)",
+  "size": 28
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_170",
+  "source": "( ((RANK((1 / CLOSE)) * VOLUME) / MEAN(VOLUME, 20)) * ((HIGH * RANK((HIGH - CLOSE))) / (SUM(HIGH, 5) / 5)) ) - RANK((VWAP - DELAY(VWAP, 5)))",
+  "tree": "(sub (mul (div (mul (rank (div 1 close)) volume) (ts_mean volume 20)) (div (mul high (rank (sub high close))) (div (ts_sum high 5) 5))) (rank (sub vwap (delay vwap 5))))",
+  "abstract": "(sub (mul (div (mul (rank (div C close)) volume) (ts_mean volume W)) (div (mul high (rank (sub high close))) (div (ts_sum high W) C))) (rank (sub vwap (delay vwap W))))",
+  "size": 30
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_171",
+  "source": "((-1 * ((LOW - CLOSE) * (OPEN^5))) / ((CLOSE - HIGH) * (CLOSE^5)))",
+  "tree": "(div (mul -1 (mul (sub low close) (pow open 5))) (mul (sub close high) (pow close 5)))",
+  "abstract": "(div (mul C (mul (sub low close) (pow open C))) (mul (sub close high) (pow close C)))",
+  "size": 17
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_172",
+  "source": "MEAN( ABS(SUM((LD > 0 & LD > HD) ? LD : 0, 14) * 100 / SUM(TR, 14) - SUM((HD > 0 & HD > LD) ? HD : 0, 14) * 100 / SUM(TR, 14)) / (SUM((LD > 0 & LD > HD) ? LD : 0, 14) * 100 / SUM(TR, 14) + SUM((HD > 0 & HD > LD) ? HD : 0, 14) * 100 / SUM(TR, 14)) * 100, 6)",
+  "tree": "(ts_mean (mul (div (abs (sub (div (mul (ts_sum (if (and (gt (sub (delay low 1) low) 0) (gt (sub (delay low 1) low) (sub high (delay high 1)))) (sub (delay low 1) low) 0) 14) 100) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close 1)))) (abs (sub low (delay close 1)))) 14)) (div (mul (ts_sum (if (and (gt (sub high (delay high 1)) 0) (gt (sub high (delay high 1)) (sub (delay low 1) low))) (sub high (delay high 1)) 0) 14) 100) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close 1)))) (abs (sub low (delay close 1)))) 14)))) (add (div (mul (ts_sum (if (and (gt (sub (delay low 1) low) 0) (gt (sub (delay low 1) low) (sub high (delay high 1)))) (sub (delay low 1) low) 0) 14) 100) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close 1)))) (abs (sub low (delay close 1)))) 14)) (div (mul (ts_sum (if (and (gt (sub high (delay high 1)) 0) (gt (sub high (delay high 1)) (sub (delay low 1) low))) (sub high (delay high 1)) 0) 14) 100) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close 1)))) (abs (sub low (delay close 1)))) 14)))) 100) 6)",
+  "abstract": "(ts_mean (mul (div (abs (sub (div (mul (ts_sum (if (and (gt (sub (delay low W) low) C) (gt (sub (delay low W) low) (sub high (delay high W)))) (sub (delay low W) low) C) W) C) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close W)))) (abs (sub low (delay close W)))) W)) (div (mul (ts_sum (if (and (gt (sub high (delay high W)) C) (gt (sub high (delay high W)) (sub (delay low W) low))) (sub high (delay high W)) C) W) C) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close W)))) (abs (sub low (delay close W)))) W)))) (add (div (mul (ts_sum (if (and (gt (sub (delay low W) low) C) (gt (sub (delay low W) low) (sub high (delay high W)))) (sub (delay low W) low) C) W) C) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close W)))) (abs (sub low (delay close W)))) W)) (div (mul (ts_sum (if (and (gt (sub high (delay high W)) C) (gt (sub high (delay high W)) (sub (delay low W) low))) (sub high (delay high W)) C) W) C) (ts_sum (elem_max (elem_max (sub high low) (abs (sub high (delay close W)))) (abs (sub low (delay close W)))) W)))) C) W)",
+  "size": 208
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_173",
+  "source": "3*SMA(CLOSE,13,2)-2*SMA(SMA(CLOSE,13,2),13,2)+SMA(SMA(SMA(LOG(CLOSE),13,2),13,2),13,2)",
+  "tree": "(add (sub (mul 3 (ts_sma close 13 2)) (mul 2 (ts_sma (ts_sma close 13 2) 13 2))) (ts_sma (ts_sma (ts_sma (log close) 13 2) 13 2) 13 2))",
+  "abstract": "(add (sub (mul C (ts_sma close W W)) (mul C (ts_sma (ts_sma close W W) W W))) (ts_sma (ts_sma (ts_sma (log close) W W) W W) W W))",
+  "size": 28
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_174",
+  "source": "SMA((CLOSE>DELAY(CLOSE,1)?STD(CLOSE,20):0),20,1)",
+  "tree": "(ts_sma (if (gt close (delay close 1)) (ts_std close 20) 0) 20 1)",
+  "abstract": "(ts_sma (if (gt close (delay close W)) (ts_std close W) C) W W)",
+  "size": 13
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_175",
+  "source": "MEAN(MAX(MAX((HIGH-LOW),ABS(DELAY(CLOSE,1)-HIGH)),ABS(DELAY(CLOSE,1)-LOW)),6)",
+  "tree": "(ts_mean (elem_max (elem_max (sub high low) (abs (sub (delay close 1) high))) (abs (sub (delay close 1) low))) 6)",
+  "abstract": "(ts_mean (elem_max (elem_max (sub high low) (abs (sub (delay close W) high))) (abs (sub (delay close W) low))) W)",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_176",
+  "source": "CORR(RANK(((CLOSE - TSMIN(LOW, 12)) / (TSMAX(HIGH, 12) - TSMIN(LOW,12)))), RANK(VOLUME), 6)",
+  "tree": "(ts_corr (rank (div (sub close (ts_min low 12)) (sub (ts_max high 12) (ts_min low 12)))) (rank volume) 6)",
+  "abstract": "(ts_corr (rank (div (sub close (ts_min low W)) (sub (ts_max high W) (ts_min low W)))) (rank volume) W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_177",
+  "source": "((20-HIGHDAY(HIGH,20))/20)*100",
+  "tree": "(mul (div (sub 20 (ts_highday high 20)) 20) 100)",
+  "abstract": "(mul (div (sub C (ts_highday high W)) C) C)",
+  "size": 9
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_178",
+  "source": "(CLOSE-DELAY(CLOSE,1))/DELAY(CLOSE,1)*VOLUME",
+  "tree": "(mul (div (sub close (delay close 1)) (delay close 1)) volume)",
+  "abstract": "(mul (div (sub close (delay close W)) (delay close W)) volume)",
+  "size": 11
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_179",
+  "source": "(RANK(CORR(VWAP, VOLUME, 4)) *RANK(CORR(RANK(LOW), RANK(MEAN(VOLUME,50)), 12)))",
+  "tree": "(mul (rank (ts_corr vwap volume 4)) (rank (ts_corr (rank low) (rank (ts_mean volume 50)) 12)))",
+  "abstract": "(mul (rank (ts_corr vwap volume W)) (rank (ts_corr (rank low) (rank (ts_mean volume W)) W)))",
+  "size": 15
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_180",
+  "source": "MEAN(VOLUME,20) < VOLUME ? (-1 * TSRANK(ABS(DELTA(CLOSE, 7)), 60)) * SIGN(DELTA(CLOSE, 7)) : -VOLUME",
+  "tree": "(if (lt (ts_mean volume 20) volume) (mul (mul -1 (ts_rank (abs (delta close 7)) 60)) (sign (delta close 7))) (neg volume))",
+  "abstract": "(if (lt (ts_mean volume W) volume) (mul (mul C (ts_rank (abs (delta close W)) W)) (sign (delta close W))) (neg volume))",
+  "size": 21
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_181",
+  "source": "SUM( ((CLOSE / DELAY(CLOSE, 1) - 1) - MEAN((CLOSE / DELAY(CLOSE, 1) - 1), 20)) - (BANCHMARKINDEXCLOSE - MEAN(BANCHMARKINDEXCLOSE, 20)) ^ 2, 20) / SUM((BANCHMARKINDEXCLOSE - MEAN(BANCHMARKINDEXCLOSE, 20)) ^ 3)",
+  "tree": "(div (ts_sum (sub (sub (sub (div close (delay close 1)) 1) (ts_mean (sub (div close (delay close 1)) 1) 20)) (pow (sub bm_close (ts_mean bm_close 20)) 2)) 20) (ts_sum (pow (sub bm_close (ts_mean bm_close 20)) 3)))",
+  "abstract": "(div (ts_sum (sub (sub (sub (div close (delay close W)) C) (ts_mean (sub (div close (delay close W)) C) W)) (pow (sub bm_close (ts_mean bm_close W)) C)) W) (ts_sum (pow (sub bm_close (ts_mean bm_close W)) C)))",
+  "size": 36
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_182",
+  "source": "COUNT( (CLOSE > OPEN & BANCHMARKINDEXCLOSE > BANCHMARKINDEXOPEN) | (CLOSE < OPEN & BANCHMARKINDEXCLOSE < BANCHMARKINDEXOPEN), 20) / 20",
+  "tree": "(div (ts_count (or (and (gt close open) (gt bm_close bm_open)) (and (lt close open) (lt bm_close bm_open))) 20) 20)",
+  "abstract": "(div (ts_count (or (and (gt close open) (gt bm_close bm_open)) (and (lt close open) (lt bm_close bm_open))) W) C)",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_183",
+  "source": "MAX(SUMAC(CLOSE-MEAN(CLOSE,24)))-MIN(SUMAC(CLOSE-MEAN(CLOSE,24)))/STD(CLOSE,24)",
+  "tree": "(sub (elem_max (cumsum (sub close (ts_mean close 24)))) (div (elem_min (cumsum (sub close (ts_mean close 24)))) (ts_std close 24)))",
+  "abstract": "(sub (elem_max (cumsum (sub close (ts_mean close W)))) (div (elem_min (cumsum (sub close (ts_mean close W)))) (ts_std close W)))",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_184",
+  "source": "(RANK(CORR(DELAY((OPEN - CLOSE), 1), CLOSE, 200)) + RANK((OPEN - CLOSE)))",
+  "tree": "(add (rank (ts_corr (delay (sub open close) 1) close 200)) (rank (sub open close)))",
+  "abstract": "(add (rank (ts_corr (delay (sub open close) W) close W)) (rank (sub open close)))",
+  "size": 14
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_185",
+  "source": "RANK((-1 * ((1 - (OPEN / CLOSE))^2)))",
+  "tree": "(rank (mul -1 (pow (sub 1 (div open close)) 2)))",
+  "abstract": "(rank (mul C (pow (sub C (div open close)) C)))",
+  "size": 10
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_187",
+  "source": "SUM((OPEN <= DELAY(OPEN, 1) ? 0 : MAX((HIGH - OPEN), (OPEN - DELAY(OPEN, 1)))), 20)",
+  "tree": "(ts_sum (if (le open (delay open 1)) 0 (elem_max (sub high open) (sub open (delay open 1)))) 20)",
+  "abstract": "(ts_sum (if (le open (delay open W)) C (elem_max (sub high open) (sub open (delay open W)))) W)",
+  "size": 18
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_188",
+  "source": "((HIGH-LOW-SMA(HIGH-LOW,11,2))/SMA(HIGH-LOW,11,2))*100",
+  "tree": "(mul (div (sub (sub high low) (ts_sma (sub high low) 11 2)) (ts_sma (sub high low) 11 2)) 100)",
+  "abstract": "(mul (div (sub (sub high low) (ts_sma (sub high low) W W)) (ts_sma (sub high low) W W)) C)",
+  "size": 19
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_189",
+  "source": "MEAN(ABS(CLOSE-MEAN(CLOSE,6)),6)",
+  "tree": "(ts_mean (abs (sub close (ts_mean close 6))) 6)",
+  "abstract": "(ts_mean (abs (sub close (ts_mean close W))) W)",
+  "size": 8
+ },
+ {
+  "corpus": "gtja191",
+  "id": "G191_191",
+  "source": "((CORR(MEAN(VOLUME,20), LOW, 5) + ((HIGH + LOW) / 2)) - CLOSE)",
+  "tree": "(sub (add (ts_corr (ts_mean volume 20) low 5) (div (add high low) 2)) close)",
+  "abstract": "(sub (add (ts_corr (ts_mean volume W) low W) (div (add high low) C)) close)",
+  "size": 14
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KMID",
+  "source": "($close-$open)/$open",
+  "tree": "(div (sub close open) open)",
+  "abstract": "(div (sub close open) open)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KLEN",
+  "source": "($high-$low)/$open",
+  "tree": "(div (sub high low) open)",
+  "abstract": "(div (sub high low) open)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KMID2",
+  "source": "($close-$open)/($high-$low+1e-12)",
+  "tree": "(div (sub close open) (add (sub high low) 1e-12))",
+  "abstract": "(div (sub close open) (add (sub high low) C))",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KUP",
+  "source": "($high-Greater($open, $close))/$open",
+  "tree": "(div (sub high (elem_max open close)) open)",
+  "abstract": "(div (sub high (elem_max open close)) open)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KUP2",
+  "source": "($high-Greater($open, $close))/($high-$low+1e-12)",
+  "tree": "(div (sub high (elem_max open close)) (add (sub high low) 1e-12))",
+  "abstract": "(div (sub high (elem_max open close)) (add (sub high low) C))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KLOW",
+  "source": "(Less($open, $close)-$low)/$open",
+  "tree": "(div (sub (elem_min open close) low) open)",
+  "abstract": "(div (sub (elem_min open close) low) open)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KLOW2",
+  "source": "(Less($open, $close)-$low)/($high-$low+1e-12)",
+  "tree": "(div (sub (elem_min open close) low) (add (sub high low) 1e-12))",
+  "abstract": "(div (sub (elem_min open close) low) (add (sub high low) C))",
+  "size": 11
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KSFT",
+  "source": "(2*$close-$high-$low)/$open",
+  "tree": "(div (sub (sub (mul 2 close) high) low) open)",
+  "abstract": "(div (sub (sub (mul C close) high) low) open)",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_KSFT2",
+  "source": "(2*$close-$high-$low)/($high-$low+1e-12)",
+  "tree": "(div (sub (sub (mul 2 close) high) low) (add (sub high low) 1e-12))",
+  "abstract": "(div (sub (sub (mul C close) high) low) (add (sub high low) C))",
+  "size": 13
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_OPEN0",
+  "source": "$open/$close",
+  "tree": "(div open close)",
+  "abstract": "(div open close)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_HIGH0",
+  "source": "$high/$close",
+  "tree": "(div high close)",
+  "abstract": "(div high close)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_LOW0",
+  "source": "$low/$close",
+  "tree": "(div low close)",
+  "abstract": "(div low close)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VWAP0",
+  "source": "$vwap/$close",
+  "tree": "(div vwap close)",
+  "abstract": "(div vwap close)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_ROC5",
+  "source": "Ref($close, 5)/$close",
+  "tree": "(div (delay close 5) close)",
+  "abstract": "(div (delay close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_ROC10",
+  "source": "Ref($close, 10)/$close",
+  "tree": "(div (delay close 10) close)",
+  "abstract": "(div (delay close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_ROC20",
+  "source": "Ref($close, 20)/$close",
+  "tree": "(div (delay close 20) close)",
+  "abstract": "(div (delay close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_ROC30",
+  "source": "Ref($close, 30)/$close",
+  "tree": "(div (delay close 30) close)",
+  "abstract": "(div (delay close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_ROC60",
+  "source": "Ref($close, 60)/$close",
+  "tree": "(div (delay close 60) close)",
+  "abstract": "(div (delay close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MA5",
+  "source": "Mean($close, 5)/$close",
+  "tree": "(div (ts_mean close 5) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MA10",
+  "source": "Mean($close, 10)/$close",
+  "tree": "(div (ts_mean close 10) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MA20",
+  "source": "Mean($close, 20)/$close",
+  "tree": "(div (ts_mean close 20) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MA30",
+  "source": "Mean($close, 30)/$close",
+  "tree": "(div (ts_mean close 30) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MA60",
+  "source": "Mean($close, 60)/$close",
+  "tree": "(div (ts_mean close 60) close)",
+  "abstract": "(div (ts_mean close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_STD5",
+  "source": "Std($close, 5)/$close",
+  "tree": "(div (ts_std close 5) close)",
+  "abstract": "(div (ts_std close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_STD10",
+  "source": "Std($close, 10)/$close",
+  "tree": "(div (ts_std close 10) close)",
+  "abstract": "(div (ts_std close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_STD20",
+  "source": "Std($close, 20)/$close",
+  "tree": "(div (ts_std close 20) close)",
+  "abstract": "(div (ts_std close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_STD30",
+  "source": "Std($close, 30)/$close",
+  "tree": "(div (ts_std close 30) close)",
+  "abstract": "(div (ts_std close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_STD60",
+  "source": "Std($close, 60)/$close",
+  "tree": "(div (ts_std close 60) close)",
+  "abstract": "(div (ts_std close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_BETA5",
+  "source": "Slope($close, 5)/$close",
+  "tree": "(div (ts_slope close 5) close)",
+  "abstract": "(div (ts_slope close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_BETA10",
+  "source": "Slope($close, 10)/$close",
+  "tree": "(div (ts_slope close 10) close)",
+  "abstract": "(div (ts_slope close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_BETA20",
+  "source": "Slope($close, 20)/$close",
+  "tree": "(div (ts_slope close 20) close)",
+  "abstract": "(div (ts_slope close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_BETA30",
+  "source": "Slope($close, 30)/$close",
+  "tree": "(div (ts_slope close 30) close)",
+  "abstract": "(div (ts_slope close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_BETA60",
+  "source": "Slope($close, 60)/$close",
+  "tree": "(div (ts_slope close 60) close)",
+  "abstract": "(div (ts_slope close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSQR5",
+  "source": "Rsquare($close, 5)",
+  "tree": "(ts_rsquare close 5)",
+  "abstract": "(ts_rsquare close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSQR10",
+  "source": "Rsquare($close, 10)",
+  "tree": "(ts_rsquare close 10)",
+  "abstract": "(ts_rsquare close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSQR20",
+  "source": "Rsquare($close, 20)",
+  "tree": "(ts_rsquare close 20)",
+  "abstract": "(ts_rsquare close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSQR30",
+  "source": "Rsquare($close, 30)",
+  "tree": "(ts_rsquare close 30)",
+  "abstract": "(ts_rsquare close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSQR60",
+  "source": "Rsquare($close, 60)",
+  "tree": "(ts_rsquare close 60)",
+  "abstract": "(ts_rsquare close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RESI5",
+  "source": "Resi($close, 5)/$close",
+  "tree": "(div (ts_resi close 5) close)",
+  "abstract": "(div (ts_resi close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RESI10",
+  "source": "Resi($close, 10)/$close",
+  "tree": "(div (ts_resi close 10) close)",
+  "abstract": "(div (ts_resi close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RESI20",
+  "source": "Resi($close, 20)/$close",
+  "tree": "(div (ts_resi close 20) close)",
+  "abstract": "(div (ts_resi close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RESI30",
+  "source": "Resi($close, 30)/$close",
+  "tree": "(div (ts_resi close 30) close)",
+  "abstract": "(div (ts_resi close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RESI60",
+  "source": "Resi($close, 60)/$close",
+  "tree": "(div (ts_resi close 60) close)",
+  "abstract": "(div (ts_resi close W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MAX5",
+  "source": "Max($high, 5)/$close",
+  "tree": "(div (ts_max high 5) close)",
+  "abstract": "(div (ts_max high W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MAX10",
+  "source": "Max($high, 10)/$close",
+  "tree": "(div (ts_max high 10) close)",
+  "abstract": "(div (ts_max high W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MAX20",
+  "source": "Max($high, 20)/$close",
+  "tree": "(div (ts_max high 20) close)",
+  "abstract": "(div (ts_max high W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MAX30",
+  "source": "Max($high, 30)/$close",
+  "tree": "(div (ts_max high 30) close)",
+  "abstract": "(div (ts_max high W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MAX60",
+  "source": "Max($high, 60)/$close",
+  "tree": "(div (ts_max high 60) close)",
+  "abstract": "(div (ts_max high W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MIN5",
+  "source": "Min($low, 5)/$close",
+  "tree": "(div (ts_min low 5) close)",
+  "abstract": "(div (ts_min low W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MIN10",
+  "source": "Min($low, 10)/$close",
+  "tree": "(div (ts_min low 10) close)",
+  "abstract": "(div (ts_min low W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MIN20",
+  "source": "Min($low, 20)/$close",
+  "tree": "(div (ts_min low 20) close)",
+  "abstract": "(div (ts_min low W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MIN30",
+  "source": "Min($low, 30)/$close",
+  "tree": "(div (ts_min low 30) close)",
+  "abstract": "(div (ts_min low W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_MIN60",
+  "source": "Min($low, 60)/$close",
+  "tree": "(div (ts_min low 60) close)",
+  "abstract": "(div (ts_min low W) close)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLU5",
+  "source": "Quantile($close, 5, 0.8)/$close",
+  "tree": "(div (ts_quantile close 5 0.8) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLU10",
+  "source": "Quantile($close, 10, 0.8)/$close",
+  "tree": "(div (ts_quantile close 10 0.8) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLU20",
+  "source": "Quantile($close, 20, 0.8)/$close",
+  "tree": "(div (ts_quantile close 20 0.8) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLU30",
+  "source": "Quantile($close, 30, 0.8)/$close",
+  "tree": "(div (ts_quantile close 30 0.8) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLU60",
+  "source": "Quantile($close, 60, 0.8)/$close",
+  "tree": "(div (ts_quantile close 60 0.8) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLD5",
+  "source": "Quantile($close, 5, 0.2)/$close",
+  "tree": "(div (ts_quantile close 5 0.2) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLD10",
+  "source": "Quantile($close, 10, 0.2)/$close",
+  "tree": "(div (ts_quantile close 10 0.2) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLD20",
+  "source": "Quantile($close, 20, 0.2)/$close",
+  "tree": "(div (ts_quantile close 20 0.2) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLD30",
+  "source": "Quantile($close, 30, 0.2)/$close",
+  "tree": "(div (ts_quantile close 30 0.2) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_QTLD60",
+  "source": "Quantile($close, 60, 0.2)/$close",
+  "tree": "(div (ts_quantile close 60 0.2) close)",
+  "abstract": "(div (ts_quantile close W W) close)",
+  "size": 6
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RANK5",
+  "source": "Rank($close, 5)",
+  "tree": "(ts_rank close 5)",
+  "abstract": "(ts_rank close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RANK10",
+  "source": "Rank($close, 10)",
+  "tree": "(ts_rank close 10)",
+  "abstract": "(ts_rank close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RANK20",
+  "source": "Rank($close, 20)",
+  "tree": "(ts_rank close 20)",
+  "abstract": "(ts_rank close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RANK30",
+  "source": "Rank($close, 30)",
+  "tree": "(ts_rank close 30)",
+  "abstract": "(ts_rank close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RANK60",
+  "source": "Rank($close, 60)",
+  "tree": "(ts_rank close 60)",
+  "abstract": "(ts_rank close W)",
+  "size": 3
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSV5",
+  "source": "($close-Min($low, 5))/(Max($high, 5)-Min($low, 5)+1e-12)",
+  "tree": "(div (sub close (ts_min low 5)) (add (sub (ts_max high 5) (ts_min low 5)) 1e-12))",
+  "abstract": "(div (sub close (ts_min low W)) (add (sub (ts_max high W) (ts_min low W)) C))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSV10",
+  "source": "($close-Min($low, 10))/(Max($high, 10)-Min($low, 10)+1e-12)",
+  "tree": "(div (sub close (ts_min low 10)) (add (sub (ts_max high 10) (ts_min low 10)) 1e-12))",
+  "abstract": "(div (sub close (ts_min low W)) (add (sub (ts_max high W) (ts_min low W)) C))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSV20",
+  "source": "($close-Min($low, 20))/(Max($high, 20)-Min($low, 20)+1e-12)",
+  "tree": "(div (sub close (ts_min low 20)) (add (sub (ts_max high 20) (ts_min low 20)) 1e-12))",
+  "abstract": "(div (sub close (ts_min low W)) (add (sub (ts_max high W) (ts_min low W)) C))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSV30",
+  "source": "($close-Min($low, 30))/(Max($high, 30)-Min($low, 30)+1e-12)",
+  "tree": "(div (sub close (ts_min low 30)) (add (sub (ts_max high 30) (ts_min low 30)) 1e-12))",
+  "abstract": "(div (sub close (ts_min low W)) (add (sub (ts_max high W) (ts_min low W)) C))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_RSV60",
+  "source": "($close-Min($low, 60))/(Max($high, 60)-Min($low, 60)+1e-12)",
+  "tree": "(div (sub close (ts_min low 60)) (add (sub (ts_max high 60) (ts_min low 60)) 1e-12))",
+  "abstract": "(div (sub close (ts_min low W)) (add (sub (ts_max high W) (ts_min low W)) C))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMAX5",
+  "source": "IdxMax($high, 5)/5",
+  "tree": "(div (ts_argmax high 5) 5)",
+  "abstract": "(div (ts_argmax high W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMAX10",
+  "source": "IdxMax($high, 10)/10",
+  "tree": "(div (ts_argmax high 10) 10)",
+  "abstract": "(div (ts_argmax high W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMAX20",
+  "source": "IdxMax($high, 20)/20",
+  "tree": "(div (ts_argmax high 20) 20)",
+  "abstract": "(div (ts_argmax high W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMAX30",
+  "source": "IdxMax($high, 30)/30",
+  "tree": "(div (ts_argmax high 30) 30)",
+  "abstract": "(div (ts_argmax high W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMAX60",
+  "source": "IdxMax($high, 60)/60",
+  "tree": "(div (ts_argmax high 60) 60)",
+  "abstract": "(div (ts_argmax high W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMIN5",
+  "source": "IdxMin($low, 5)/5",
+  "tree": "(div (ts_argmin low 5) 5)",
+  "abstract": "(div (ts_argmin low W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMIN10",
+  "source": "IdxMin($low, 10)/10",
+  "tree": "(div (ts_argmin low 10) 10)",
+  "abstract": "(div (ts_argmin low W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMIN20",
+  "source": "IdxMin($low, 20)/20",
+  "tree": "(div (ts_argmin low 20) 20)",
+  "abstract": "(div (ts_argmin low W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMIN30",
+  "source": "IdxMin($low, 30)/30",
+  "tree": "(div (ts_argmin low 30) 30)",
+  "abstract": "(div (ts_argmin low W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMIN60",
+  "source": "IdxMin($low, 60)/60",
+  "tree": "(div (ts_argmin low 60) 60)",
+  "abstract": "(div (ts_argmin low W) C)",
+  "size": 5
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMXD5",
+  "source": "(IdxMax($high, 5)-IdxMin($low, 5))/5",
+  "tree": "(div (sub (ts_argmax high 5) (ts_argmin low 5)) 5)",
+  "abstract": "(div (sub (ts_argmax high W) (ts_argmin low W)) C)",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMXD10",
+  "source": "(IdxMax($high, 10)-IdxMin($low, 10))/10",
+  "tree": "(div (sub (ts_argmax high 10) (ts_argmin low 10)) 10)",
+  "abstract": "(div (sub (ts_argmax high W) (ts_argmin low W)) C)",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMXD20",
+  "source": "(IdxMax($high, 20)-IdxMin($low, 20))/20",
+  "tree": "(div (sub (ts_argmax high 20) (ts_argmin low 20)) 20)",
+  "abstract": "(div (sub (ts_argmax high W) (ts_argmin low W)) C)",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMXD30",
+  "source": "(IdxMax($high, 30)-IdxMin($low, 30))/30",
+  "tree": "(div (sub (ts_argmax high 30) (ts_argmin low 30)) 30)",
+  "abstract": "(div (sub (ts_argmax high W) (ts_argmin low W)) C)",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_IMXD60",
+  "source": "(IdxMax($high, 60)-IdxMin($low, 60))/60",
+  "tree": "(div (sub (ts_argmax high 60) (ts_argmin low 60)) 60)",
+  "abstract": "(div (sub (ts_argmax high W) (ts_argmin low W)) C)",
+  "size": 9
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORR5",
+  "source": "Corr($close, Log($volume+1), 5)",
+  "tree": "(ts_corr close (log (add volume 1)) 5)",
+  "abstract": "(ts_corr close (log (add volume C)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORR10",
+  "source": "Corr($close, Log($volume+1), 10)",
+  "tree": "(ts_corr close (log (add volume 1)) 10)",
+  "abstract": "(ts_corr close (log (add volume C)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORR20",
+  "source": "Corr($close, Log($volume+1), 20)",
+  "tree": "(ts_corr close (log (add volume 1)) 20)",
+  "abstract": "(ts_corr close (log (add volume C)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORR30",
+  "source": "Corr($close, Log($volume+1), 30)",
+  "tree": "(ts_corr close (log (add volume 1)) 30)",
+  "abstract": "(ts_corr close (log (add volume C)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORR60",
+  "source": "Corr($close, Log($volume+1), 60)",
+  "tree": "(ts_corr close (log (add volume 1)) 60)",
+  "abstract": "(ts_corr close (log (add volume C)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORD5",
+  "source": "Corr($close/Ref($close,1), Log($volume/Ref($volume, 1)+1), 5)",
+  "tree": "(ts_corr (div close (delay close 1)) (log (add (div volume (delay volume 1)) 1)) 5)",
+  "abstract": "(ts_corr (div close (delay close W)) (log (add (div volume (delay volume W)) C)) W)",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORD10",
+  "source": "Corr($close/Ref($close,1), Log($volume/Ref($volume, 1)+1), 10)",
+  "tree": "(ts_corr (div close (delay close 1)) (log (add (div volume (delay volume 1)) 1)) 10)",
+  "abstract": "(ts_corr (div close (delay close W)) (log (add (div volume (delay volume W)) C)) W)",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORD20",
+  "source": "Corr($close/Ref($close,1), Log($volume/Ref($volume, 1)+1), 20)",
+  "tree": "(ts_corr (div close (delay close 1)) (log (add (div volume (delay volume 1)) 1)) 20)",
+  "abstract": "(ts_corr (div close (delay close W)) (log (add (div volume (delay volume W)) C)) W)",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORD30",
+  "source": "Corr($close/Ref($close,1), Log($volume/Ref($volume, 1)+1), 30)",
+  "tree": "(ts_corr (div close (delay close 1)) (log (add (div volume (delay volume 1)) 1)) 30)",
+  "abstract": "(ts_corr (div close (delay close W)) (log (add (div volume (delay volume W)) C)) W)",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CORD60",
+  "source": "Corr($close/Ref($close,1), Log($volume/Ref($volume, 1)+1), 60)",
+  "tree": "(ts_corr (div close (delay close 1)) (log (add (div volume (delay volume 1)) 1)) 60)",
+  "abstract": "(ts_corr (div close (delay close W)) (log (add (div volume (delay volume W)) C)) W)",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTP5",
+  "source": "Mean($close>Ref($close, 1), 5)",
+  "tree": "(ts_mean (gt close (delay close 1)) 5)",
+  "abstract": "(ts_mean (gt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTP10",
+  "source": "Mean($close>Ref($close, 1), 10)",
+  "tree": "(ts_mean (gt close (delay close 1)) 10)",
+  "abstract": "(ts_mean (gt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTP20",
+  "source": "Mean($close>Ref($close, 1), 20)",
+  "tree": "(ts_mean (gt close (delay close 1)) 20)",
+  "abstract": "(ts_mean (gt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTP30",
+  "source": "Mean($close>Ref($close, 1), 30)",
+  "tree": "(ts_mean (gt close (delay close 1)) 30)",
+  "abstract": "(ts_mean (gt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTP60",
+  "source": "Mean($close>Ref($close, 1), 60)",
+  "tree": "(ts_mean (gt close (delay close 1)) 60)",
+  "abstract": "(ts_mean (gt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTN5",
+  "source": "Mean($close<Ref($close, 1), 5)",
+  "tree": "(ts_mean (lt close (delay close 1)) 5)",
+  "abstract": "(ts_mean (lt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTN10",
+  "source": "Mean($close<Ref($close, 1), 10)",
+  "tree": "(ts_mean (lt close (delay close 1)) 10)",
+  "abstract": "(ts_mean (lt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTN20",
+  "source": "Mean($close<Ref($close, 1), 20)",
+  "tree": "(ts_mean (lt close (delay close 1)) 20)",
+  "abstract": "(ts_mean (lt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTN30",
+  "source": "Mean($close<Ref($close, 1), 30)",
+  "tree": "(ts_mean (lt close (delay close 1)) 30)",
+  "abstract": "(ts_mean (lt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTN60",
+  "source": "Mean($close<Ref($close, 1), 60)",
+  "tree": "(ts_mean (lt close (delay close 1)) 60)",
+  "abstract": "(ts_mean (lt close (delay close W)) W)",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTD5",
+  "source": "Mean($close>Ref($close, 1), 5)-Mean($close<Ref($close, 1), 5)",
+  "tree": "(sub (ts_mean (gt close (delay close 1)) 5) (ts_mean (lt close (delay close 1)) 5))",
+  "abstract": "(sub (ts_mean (gt close (delay close W)) W) (ts_mean (lt close (delay close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTD10",
+  "source": "Mean($close>Ref($close, 1), 10)-Mean($close<Ref($close, 1), 10)",
+  "tree": "(sub (ts_mean (gt close (delay close 1)) 10) (ts_mean (lt close (delay close 1)) 10))",
+  "abstract": "(sub (ts_mean (gt close (delay close W)) W) (ts_mean (lt close (delay close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTD20",
+  "source": "Mean($close>Ref($close, 1), 20)-Mean($close<Ref($close, 1), 20)",
+  "tree": "(sub (ts_mean (gt close (delay close 1)) 20) (ts_mean (lt close (delay close 1)) 20))",
+  "abstract": "(sub (ts_mean (gt close (delay close W)) W) (ts_mean (lt close (delay close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTD30",
+  "source": "Mean($close>Ref($close, 1), 30)-Mean($close<Ref($close, 1), 30)",
+  "tree": "(sub (ts_mean (gt close (delay close 1)) 30) (ts_mean (lt close (delay close 1)) 30))",
+  "abstract": "(sub (ts_mean (gt close (delay close W)) W) (ts_mean (lt close (delay close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_CNTD60",
+  "source": "Mean($close>Ref($close, 1), 60)-Mean($close<Ref($close, 1), 60)",
+  "tree": "(sub (ts_mean (gt close (delay close 1)) 60) (ts_mean (lt close (delay close 1)) 60))",
+  "abstract": "(sub (ts_mean (gt close (delay close W)) W) (ts_mean (lt close (delay close W)) W))",
+  "size": 15
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMP5",
+  "source": "Sum(Greater($close-Ref($close, 1), 0), 5)/(Sum(Abs($close-Ref($close, 1)), 5)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub close (delay close 1)) 0) 5) (add (ts_sum (abs (sub close (delay close 1))) 5) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub close (delay close W)) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMP10",
+  "source": "Sum(Greater($close-Ref($close, 1), 0), 10)/(Sum(Abs($close-Ref($close, 1)), 10)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub close (delay close 1)) 0) 10) (add (ts_sum (abs (sub close (delay close 1))) 10) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub close (delay close W)) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMP20",
+  "source": "Sum(Greater($close-Ref($close, 1), 0), 20)/(Sum(Abs($close-Ref($close, 1)), 20)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub close (delay close 1)) 0) 20) (add (ts_sum (abs (sub close (delay close 1))) 20) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub close (delay close W)) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMP30",
+  "source": "Sum(Greater($close-Ref($close, 1), 0), 30)/(Sum(Abs($close-Ref($close, 1)), 30)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub close (delay close 1)) 0) 30) (add (ts_sum (abs (sub close (delay close 1))) 30) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub close (delay close W)) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMP60",
+  "source": "Sum(Greater($close-Ref($close, 1), 0), 60)/(Sum(Abs($close-Ref($close, 1)), 60)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub close (delay close 1)) 0) 60) (add (ts_sum (abs (sub close (delay close 1))) 60) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub close (delay close W)) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMN5",
+  "source": "Sum(Greater(Ref($close, 1)-$close, 0), 5)/(Sum(Abs($close-Ref($close, 1)), 5)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay close 1) close) 0) 5) (add (ts_sum (abs (sub close (delay close 1))) 5) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay close W) close) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMN10",
+  "source": "Sum(Greater(Ref($close, 1)-$close, 0), 10)/(Sum(Abs($close-Ref($close, 1)), 10)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay close 1) close) 0) 10) (add (ts_sum (abs (sub close (delay close 1))) 10) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay close W) close) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMN20",
+  "source": "Sum(Greater(Ref($close, 1)-$close, 0), 20)/(Sum(Abs($close-Ref($close, 1)), 20)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay close 1) close) 0) 20) (add (ts_sum (abs (sub close (delay close 1))) 20) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay close W) close) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMN30",
+  "source": "Sum(Greater(Ref($close, 1)-$close, 0), 30)/(Sum(Abs($close-Ref($close, 1)), 30)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay close 1) close) 0) 30) (add (ts_sum (abs (sub close (delay close 1))) 30) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay close W) close) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMN60",
+  "source": "Sum(Greater(Ref($close, 1)-$close, 0), 60)/(Sum(Abs($close-Ref($close, 1)), 60)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay close 1) close) 0) 60) (add (ts_sum (abs (sub close (delay close 1))) 60) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay close W) close) C) W) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMD5",
+  "source": "(Sum(Greater($close-Ref($close, 1), 0), 5)-Sum(Greater(Ref($close, 1)-$close, 0), 5))/(Sum(Abs($close-Ref($close, 1)), 5)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub close (delay close 1)) 0) 5) (ts_sum (elem_max (sub (delay close 1) close) 0) 5)) (add (ts_sum (abs (sub close (delay close 1))) 5) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub close (delay close W)) C) W) (ts_sum (elem_max (sub (delay close W) close) C) W)) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMD10",
+  "source": "(Sum(Greater($close-Ref($close, 1), 0), 10)-Sum(Greater(Ref($close, 1)-$close, 0), 10))/(Sum(Abs($close-Ref($close, 1)), 10)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub close (delay close 1)) 0) 10) (ts_sum (elem_max (sub (delay close 1) close) 0) 10)) (add (ts_sum (abs (sub close (delay close 1))) 10) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub close (delay close W)) C) W) (ts_sum (elem_max (sub (delay close W) close) C) W)) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMD20",
+  "source": "(Sum(Greater($close-Ref($close, 1), 0), 20)-Sum(Greater(Ref($close, 1)-$close, 0), 20))/(Sum(Abs($close-Ref($close, 1)), 20)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub close (delay close 1)) 0) 20) (ts_sum (elem_max (sub (delay close 1) close) 0) 20)) (add (ts_sum (abs (sub close (delay close 1))) 20) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub close (delay close W)) C) W) (ts_sum (elem_max (sub (delay close W) close) C) W)) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMD30",
+  "source": "(Sum(Greater($close-Ref($close, 1), 0), 30)-Sum(Greater(Ref($close, 1)-$close, 0), 30))/(Sum(Abs($close-Ref($close, 1)), 30)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub close (delay close 1)) 0) 30) (ts_sum (elem_max (sub (delay close 1) close) 0) 30)) (add (ts_sum (abs (sub close (delay close 1))) 30) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub close (delay close W)) C) W) (ts_sum (elem_max (sub (delay close W) close) C) W)) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_SUMD60",
+  "source": "(Sum(Greater($close-Ref($close, 1), 0), 60)-Sum(Greater(Ref($close, 1)-$close, 0), 60))/(Sum(Abs($close-Ref($close, 1)), 60)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub close (delay close 1)) 0) 60) (ts_sum (elem_max (sub (delay close 1) close) 0) 60)) (add (ts_sum (abs (sub close (delay close 1))) 60) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub close (delay close W)) C) W) (ts_sum (elem_max (sub (delay close W) close) C) W)) (add (ts_sum (abs (sub close (delay close W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VMA5",
+  "source": "Mean($volume, 5)/($volume+1e-12)",
+  "tree": "(div (ts_mean volume 5) (add volume 1e-12))",
+  "abstract": "(div (ts_mean volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VMA10",
+  "source": "Mean($volume, 10)/($volume+1e-12)",
+  "tree": "(div (ts_mean volume 10) (add volume 1e-12))",
+  "abstract": "(div (ts_mean volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VMA20",
+  "source": "Mean($volume, 20)/($volume+1e-12)",
+  "tree": "(div (ts_mean volume 20) (add volume 1e-12))",
+  "abstract": "(div (ts_mean volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VMA30",
+  "source": "Mean($volume, 30)/($volume+1e-12)",
+  "tree": "(div (ts_mean volume 30) (add volume 1e-12))",
+  "abstract": "(div (ts_mean volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VMA60",
+  "source": "Mean($volume, 60)/($volume+1e-12)",
+  "tree": "(div (ts_mean volume 60) (add volume 1e-12))",
+  "abstract": "(div (ts_mean volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSTD5",
+  "source": "Std($volume, 5)/($volume+1e-12)",
+  "tree": "(div (ts_std volume 5) (add volume 1e-12))",
+  "abstract": "(div (ts_std volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSTD10",
+  "source": "Std($volume, 10)/($volume+1e-12)",
+  "tree": "(div (ts_std volume 10) (add volume 1e-12))",
+  "abstract": "(div (ts_std volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSTD20",
+  "source": "Std($volume, 20)/($volume+1e-12)",
+  "tree": "(div (ts_std volume 20) (add volume 1e-12))",
+  "abstract": "(div (ts_std volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSTD30",
+  "source": "Std($volume, 30)/($volume+1e-12)",
+  "tree": "(div (ts_std volume 30) (add volume 1e-12))",
+  "abstract": "(div (ts_std volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSTD60",
+  "source": "Std($volume, 60)/($volume+1e-12)",
+  "tree": "(div (ts_std volume 60) (add volume 1e-12))",
+  "abstract": "(div (ts_std volume W) (add volume C))",
+  "size": 7
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_WVMA5",
+  "source": "Std(Abs($close/Ref($close, 1)-1)*$volume, 5)/(Mean(Abs($close/Ref($close, 1)-1)*$volume, 5)+1e-12)",
+  "tree": "(div (ts_std (mul (abs (sub (div close (delay close 1)) 1)) volume) 5) (add (ts_mean (mul (abs (sub (div close (delay close 1)) 1)) volume) 5) 1e-12))",
+  "abstract": "(div (ts_std (mul (abs (sub (div close (delay close W)) C)) volume) W) (add (ts_mean (mul (abs (sub (div close (delay close W)) C)) volume) W) C))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_WVMA10",
+  "source": "Std(Abs($close/Ref($close, 1)-1)*$volume, 10)/(Mean(Abs($close/Ref($close, 1)-1)*$volume, 10)+1e-12)",
+  "tree": "(div (ts_std (mul (abs (sub (div close (delay close 1)) 1)) volume) 10) (add (ts_mean (mul (abs (sub (div close (delay close 1)) 1)) volume) 10) 1e-12))",
+  "abstract": "(div (ts_std (mul (abs (sub (div close (delay close W)) C)) volume) W) (add (ts_mean (mul (abs (sub (div close (delay close W)) C)) volume) W) C))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_WVMA20",
+  "source": "Std(Abs($close/Ref($close, 1)-1)*$volume, 20)/(Mean(Abs($close/Ref($close, 1)-1)*$volume, 20)+1e-12)",
+  "tree": "(div (ts_std (mul (abs (sub (div close (delay close 1)) 1)) volume) 20) (add (ts_mean (mul (abs (sub (div close (delay close 1)) 1)) volume) 20) 1e-12))",
+  "abstract": "(div (ts_std (mul (abs (sub (div close (delay close W)) C)) volume) W) (add (ts_mean (mul (abs (sub (div close (delay close W)) C)) volume) W) C))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_WVMA30",
+  "source": "Std(Abs($close/Ref($close, 1)-1)*$volume, 30)/(Mean(Abs($close/Ref($close, 1)-1)*$volume, 30)+1e-12)",
+  "tree": "(div (ts_std (mul (abs (sub (div close (delay close 1)) 1)) volume) 30) (add (ts_mean (mul (abs (sub (div close (delay close 1)) 1)) volume) 30) 1e-12))",
+  "abstract": "(div (ts_std (mul (abs (sub (div close (delay close W)) C)) volume) W) (add (ts_mean (mul (abs (sub (div close (delay close W)) C)) volume) W) C))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_WVMA60",
+  "source": "Std(Abs($close/Ref($close, 1)-1)*$volume, 60)/(Mean(Abs($close/Ref($close, 1)-1)*$volume, 60)+1e-12)",
+  "tree": "(div (ts_std (mul (abs (sub (div close (delay close 1)) 1)) volume) 60) (add (ts_mean (mul (abs (sub (div close (delay close 1)) 1)) volume) 60) 1e-12))",
+  "abstract": "(div (ts_std (mul (abs (sub (div close (delay close W)) C)) volume) W) (add (ts_mean (mul (abs (sub (div close (delay close W)) C)) volume) W) C))",
+  "size": 27
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMP5",
+  "source": "Sum(Greater($volume-Ref($volume, 1), 0), 5)/(Sum(Abs($volume-Ref($volume, 1)), 5)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub volume (delay volume 1)) 0) 5) (add (ts_sum (abs (sub volume (delay volume 1))) 5) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub volume (delay volume W)) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMP10",
+  "source": "Sum(Greater($volume-Ref($volume, 1), 0), 10)/(Sum(Abs($volume-Ref($volume, 1)), 10)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub volume (delay volume 1)) 0) 10) (add (ts_sum (abs (sub volume (delay volume 1))) 10) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub volume (delay volume W)) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMP20",
+  "source": "Sum(Greater($volume-Ref($volume, 1), 0), 20)/(Sum(Abs($volume-Ref($volume, 1)), 20)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub volume (delay volume 1)) 0) 20) (add (ts_sum (abs (sub volume (delay volume 1))) 20) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub volume (delay volume W)) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMP30",
+  "source": "Sum(Greater($volume-Ref($volume, 1), 0), 30)/(Sum(Abs($volume-Ref($volume, 1)), 30)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub volume (delay volume 1)) 0) 30) (add (ts_sum (abs (sub volume (delay volume 1))) 30) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub volume (delay volume W)) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMP60",
+  "source": "Sum(Greater($volume-Ref($volume, 1), 0), 60)/(Sum(Abs($volume-Ref($volume, 1)), 60)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub volume (delay volume 1)) 0) 60) (add (ts_sum (abs (sub volume (delay volume 1))) 60) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub volume (delay volume W)) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMN5",
+  "source": "Sum(Greater(Ref($volume, 1)-$volume, 0), 5)/(Sum(Abs($volume-Ref($volume, 1)), 5)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay volume 1) volume) 0) 5) (add (ts_sum (abs (sub volume (delay volume 1))) 5) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay volume W) volume) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMN10",
+  "source": "Sum(Greater(Ref($volume, 1)-$volume, 0), 10)/(Sum(Abs($volume-Ref($volume, 1)), 10)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay volume 1) volume) 0) 10) (add (ts_sum (abs (sub volume (delay volume 1))) 10) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay volume W) volume) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMN20",
+  "source": "Sum(Greater(Ref($volume, 1)-$volume, 0), 20)/(Sum(Abs($volume-Ref($volume, 1)), 20)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay volume 1) volume) 0) 20) (add (ts_sum (abs (sub volume (delay volume 1))) 20) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay volume W) volume) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMN30",
+  "source": "Sum(Greater(Ref($volume, 1)-$volume, 0), 30)/(Sum(Abs($volume-Ref($volume, 1)), 30)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay volume 1) volume) 0) 30) (add (ts_sum (abs (sub volume (delay volume 1))) 30) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay volume W) volume) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMN60",
+  "source": "Sum(Greater(Ref($volume, 1)-$volume, 0), 60)/(Sum(Abs($volume-Ref($volume, 1)), 60)+1e-12)",
+  "tree": "(div (ts_sum (elem_max (sub (delay volume 1) volume) 0) 60) (add (ts_sum (abs (sub volume (delay volume 1))) 60) 1e-12))",
+  "abstract": "(div (ts_sum (elem_max (sub (delay volume W) volume) C) W) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 20
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMD5",
+  "source": "(Sum(Greater($volume-Ref($volume, 1), 0), 5)-Sum(Greater(Ref($volume, 1)-$volume, 0), 5))/(Sum(Abs($volume-Ref($volume, 1)), 5)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub volume (delay volume 1)) 0) 5) (ts_sum (elem_max (sub (delay volume 1) volume) 0) 5)) (add (ts_sum (abs (sub volume (delay volume 1))) 5) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub volume (delay volume W)) C) W) (ts_sum (elem_max (sub (delay volume W) volume) C) W)) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMD10",
+  "source": "(Sum(Greater($volume-Ref($volume, 1), 0), 10)-Sum(Greater(Ref($volume, 1)-$volume, 0), 10))/(Sum(Abs($volume-Ref($volume, 1)), 10)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub volume (delay volume 1)) 0) 10) (ts_sum (elem_max (sub (delay volume 1) volume) 0) 10)) (add (ts_sum (abs (sub volume (delay volume 1))) 10) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub volume (delay volume W)) C) W) (ts_sum (elem_max (sub (delay volume W) volume) C) W)) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMD20",
+  "source": "(Sum(Greater($volume-Ref($volume, 1), 0), 20)-Sum(Greater(Ref($volume, 1)-$volume, 0), 20))/(Sum(Abs($volume-Ref($volume, 1)), 20)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub volume (delay volume 1)) 0) 20) (ts_sum (elem_max (sub (delay volume 1) volume) 0) 20)) (add (ts_sum (abs (sub volume (delay volume 1))) 20) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub volume (delay volume W)) C) W) (ts_sum (elem_max (sub (delay volume W) volume) C) W)) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMD30",
+  "source": "(Sum(Greater($volume-Ref($volume, 1), 0), 30)-Sum(Greater(Ref($volume, 1)-$volume, 0), 30))/(Sum(Abs($volume-Ref($volume, 1)), 30)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub volume (delay volume 1)) 0) 30) (ts_sum (elem_max (sub (delay volume 1) volume) 0) 30)) (add (ts_sum (abs (sub volume (delay volume 1))) 30) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub volume (delay volume W)) C) W) (ts_sum (elem_max (sub (delay volume W) volume) C) W)) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 30
+ },
+ {
+  "corpus": "alpha158",
+  "id": "Q158_VSUMD60",
+  "source": "(Sum(Greater($volume-Ref($volume, 1), 0), 60)-Sum(Greater(Ref($volume, 1)-$volume, 0), 60))/(Sum(Abs($volume-Ref($volume, 1)), 60)+1e-12)",
+  "tree": "(div (sub (ts_sum (elem_max (sub volume (delay volume 1)) 0) 60) (ts_sum (elem_max (sub (delay volume 1) volume) 0) 60)) (add (ts_sum (abs (sub volume (delay volume 1))) 60) 1e-12))",
+  "abstract": "(div (sub (ts_sum (elem_max (sub volume (delay volume W)) C) W) (ts_sum (elem_max (sub (delay volume W) volume) C) W)) (add (ts_sum (abs (sub volume (delay volume W))) W) C))",
+  "size": 30
+ }
+]

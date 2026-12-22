@@ -1,0 +1,8 @@
+{
+ "arm": "gp",
+ "seed": 2,
+ "evals": 1001,
+ "calls": 0,
+ "secs": 374.6,
+ "model": null
+}

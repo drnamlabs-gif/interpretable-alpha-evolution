@@ -1,0 +1,8 @@
+{
+ "arm": "llm_mask",
+ "seed": 4,
+ "evals": 1002,
+ "calls": 425,
+ "secs": 3709.5,
+ "model": "qwen3:14b"
+}

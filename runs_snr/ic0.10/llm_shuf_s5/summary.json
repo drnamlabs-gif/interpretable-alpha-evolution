@@ -1,0 +1,10 @@
+{
+ "arm": "llm_shuf",
+ "seed": 5,
+ "evals": 1001,
+ "calls": 321,
+ "secs": 2305.8,
+ "model": "qwen3:14b",
+ "snr": 0.1,
+ "kappa": 0.0876976474141884
+}

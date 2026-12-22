@@ -1,0 +1,8 @@
+{
+ "arm": "llm_shuf",
+ "seed": 4,
+ "evals": 1001,
+ "calls": 341,
+ "secs": 3734.5,
+ "model": "qwen3:14b"
+}

@@ -1,0 +1,10 @@
+{
+ "arm": "random",
+ "seed": 1,
+ "evals": 1000,
+ "calls": 0,
+ "secs": 452.4,
+ "model": null,
+ "snr": 0.05,
+ "kappa": 0.04498159082731945
+}

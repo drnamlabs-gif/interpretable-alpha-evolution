@@ -1,0 +1,10 @@
+{
+ "arm": "llm_noevo",
+ "seed": 3,
+ "evals": 1000,
+ "calls": 623,
+ "secs": 7702.4,
+ "model": "qwen3:14b",
+ "snr": 0.05,
+ "kappa": 0.04498159082731945
+}
