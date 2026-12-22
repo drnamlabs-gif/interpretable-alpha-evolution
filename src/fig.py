@@ -10,7 +10,7 @@ R = pd.read_csv(os.path.join(H, "table_runs.csv"))
 ARMS = ["random", "gp", "llm_noevo", "llm", "llm_shuf", "llm_mask"]
 LAB = {"random": "random", "gp": "GP", "llm_noevo": "LLM\nno loop", "llm": "LLM\nloop",
        "llm_shuf": "LLM loop\nshuffled\nscores", "llm_mask": "LLM loop\nmasked\nnames"}
-COL = {"random": "#9e9e9e", "gp": "#2b6cb0", "llm_noevo": "#c05621", "llm": "#d69e2e", "llm_shuf": "#38a169", "llm_mask": "#805ad5"}
+COL = {"random": "#e87ba4", "gp": "#eda100", "llm_noevo": "#1baf7a", "llm": "#2a78d6", "llm_shuf": "#eb6834", "llm_mask": "#008300"}
 panels = [("top10_train_ic", "Train 2017-21 (selected on)"), ("top10_test_ic", "Test 2024-25"),
           ("top10_fresh_ic", "Fresh 2026 (after LLM cutoff)"), ("top10_maxcorr", "Similarity to Alpha101")]
 fig, axs = plt.subplots(1, 4, figsize=(18, 5))
@@ -25,6 +25,5 @@ for ax, (m, title) in zip(axs, panels):
     ax.set_title(title, fontsize=11)
     ax.set_ylabel("max |rank corr| with an Alpha101 signal" if m == "top10_maxcorr" else "mean daily rank IC, top-10 formulas")
 fig.text(0.5, 0.005, "bar = mean over 5 seeds, dot = one seed", ha="center", fontsize=9)
-fig.suptitle("Where the gain comes from: 6 arms x 5 seeds, 1000 formula evaluations each (S&P 500 daily, qwen3:14b)", fontsize=12)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
 fig.savefig(os.path.join(H, "fig_arms.png"), dpi=130)

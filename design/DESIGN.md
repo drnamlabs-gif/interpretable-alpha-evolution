@@ -14,8 +14,6 @@ QuantaAlpha, AlphaAgent, R&D-Agent) credits the LLM operator. Three sources are 
 3. **Name prior / recall**: the LLM knows what `correlation(rank(volume), rank(vwap))` means
    and has read Alpha101; it may be recalling published alphas, not searching.
 
-This is rung 6 of the ladder in "Selection in Disguise" (GPEM): target information
-re-entering variation through pretraining.
 
 ## Arms (same search space, same evaluation budget, same seeds, same initial population)
 
@@ -36,11 +34,11 @@ Contrasts:
 
 ## Setup
 
-- Search space: Alpha101 vocabulary in the the DSL DSL (public operators only).
+- Search space: Alpha101 vocabulary in the formula DSL (public operators only).
   Fields open, high, low, close, volume, vwap, returns, amount, adv{d}. vwap is not in the
   panel and is the typical price (h+l+c)/3. Size cap 30 nodes.
 - Data: S&P 500 daily (498 current names, survivorship bias acknowledged; equal across arms).
-- Target (as gp_alpha_sp500): signal at close t, R = close[t+1]/open[t+1] - 1.
+- Target: signal at close t, R = close[t+1]/open[t+1] - 1.
 - Reward used by every selection loop: mean daily cross-sectional rank IC on train
   2017-2021 (field standard). Invalid if fewer than 50% of train days have a valid IC.
 - Steady-state loop: population 50, tournament size 3, 4 parents per step, up to 4 children
