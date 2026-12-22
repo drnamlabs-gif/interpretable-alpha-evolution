@@ -26,4 +26,4 @@ for ax, (m, title) in zip(axs, panels):
     ax.set_ylabel("max |rank corr| with an Alpha101 signal" if m == "top10_maxcorr" else "mean daily rank IC, top-10 formulas")
 fig.text(0.5, 0.005, "bar = mean over 5 seeds, dot = one seed", ha="center", fontsize=9)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
-fig.savefig(os.path.join(H, "fig_arms.png"), dpi=130)
+fig.savefig(os.path.join(H, "fig_arms.png"), dpi=300)
